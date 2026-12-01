@@ -54,6 +54,15 @@ def _init_search_backend():
     from app.services.question_intent import CONCEPTS, concept_regex
     for name in CONCEPTS:
         concept_regex(name)
+    # Load the semantic query model and run one encoding before serving.  Left
+    # lazy, the first search after every restart took ~13 s on the server.
+    try:
+        from app.services import semantic_search
+        if semantic_search.semantic_available():
+            semantic_search.semantic_search("آداب المريد", limit=1)
+            logger.info("semantic model warmed ✓")
+    except Exception:  # warm-up is an optimisation, never a startup blocker
+        logger.exception("semantic warm-up failed; first query will load the model")
 
 
 @asynccontextmanager

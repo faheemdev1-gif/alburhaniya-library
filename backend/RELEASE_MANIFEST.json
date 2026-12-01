@@ -1,5 +1,5 @@
 {
-  "server_version": "2.10.21",
+  "server_version": "2.10.22",
   "tool_contract_version": "15.1",
   "required_tools": [
     "search_library",
@@ -8,29 +8,19 @@
     "get_book",
     "list_books"
   ],
-  "requires_index_rebuild": true,
-  "changed_file_sha256": {
-    "RELEASE_NOTES_2.10.21.md": "a4794e6914d9491ab6d96a29ae5219d7a47c2f7945f23cdccffdfc4dda190b7e",
-    "START_HERE.md": "9becf9ba3e40ae419497fb0fde8c37c0f58fb0fae3134907f5c0b2796bb423df",
-    "app/core/duplicates.py": "435db52758b2fd99476cf880a7210dd07358301005714958223262773bd55c5e",
-    "app/core/footnotes.py": "4c770977f9a57c5523214a38375b3520ab5f3a9a5d5428dc17b30ed2b5e2c26d",
-    "app/core/query_terms.py": "8a1ab265e7fc4dec694ac9c2fe419bae2234509e9d7bf55ac184d2c574c462c6",
-    "app/main.py": "5ddec11bf5285dc965638aa7ede870a52f364cfba2efafbce79f4651195e349d",
-    "app/mcp_contract.py": "4b271b9ab6202e0cd2dc9807d0b2360dcad03126d1f9583ad72ba81f685dee5c",
-    "app/mcp_server.py": "807cc7a267aeacd2ebd53c841c181cf5d1358c21cfd3489d057ea053b8c46afc",
-    "app/services/compact_response.py": "6ebb56918bd7ed5479b56ecfa2c3037bb9c1fdbd9e0b5ed96f3464cfec8c8ef6",
-    "app/services/discovery_index.py": "26bc27c584e6e5afe263dd99fcc0d366237a625680f9812ba4cffb41a069b500",
-    "app/services/library_db.py": "7793338556da7962220c3c6f7fb8cd33b762f6bf4565b73f165f498e7856259e",
-    "app/services/query_language.py": "d5a8a98992683721cc664ba14dfec83c65b54c93ce99fa5a376018b5ec31f990",
-    "app/services/semantic_search.py": "69df2128b785aed74257f2d65a8ea2aa1a89d17179990f1b137aa25030f057d9",
-    "app/services/spelling_search.py": "cd7d08243a52a4445e0da39d33a24edc5481e0f5e8f6df6ef2f18eafa97f3ab3",
-    "scripts/build_index.py": "de34c2be1ca1133838f5897dd9fc012502a9d8ce88ebdd07376701fc5ec4be02",
-    "scripts/build_semantic_index.py": "54736dfbb6b3a80e6e44ccdf83d15b3f80322d124f69226cfcf25329539566a2",
-    "tests/conftest.py": "b9fe76e3e846fb86cb340dc7d9f18fe6272f3e5bbb353980107e9fa0a5722b69",
-    "tests/data/assessment_literal_cases.json": "8636d8213de474f9ceae81f13bf9e1e51789ea20f49dd60a14f567c8165e02dd",
-    "tests/test_mcp_contract.py": "b553b4d4e63fecb4006d4ddd008541043a6269fc74d9a95332ff25927784253f",
-    "tests/test_release_21021.py": "76d9f3b2bd1eafe9107507f1533cdbbeaff1f2c533485c66042ed9d309ed2236",
-    "verification/2.10.21/local_before_after.json": "03affaf53d828de6fc022b595c0201d7a677090caab399b40cb19437094b1042",
-    "verification/2.10.21/retrieval_checks_local.json": "a7ae7705a24c353623759d9a76dbaec291322c18741df1ff0707cd7c4fe592cc"
+  "previous_release": "2.10.21",
+  "requires_index_rebuild_from_2_10_21": false,
+  "requires_index_rebuild_from_2_10_20": true,
+  "changed_file_sha256_since_2_10_21": {
+    "RELEASE_NOTES_2.10.22.md": "1354d60b3cc5f059cd7adf094464a52021ddfa44dbd67bde9c323669e5cede02",
+    "START_HERE.md": "0b33d545e9d8c90de351321fb9ce9e8bcb63b145c702671801ff439c2880c4d6",
+    "app/main.py": "cb2e639494e8caea92fd03d26836caff5cafac0f84f10b764fd44419b50aa8e6",
+    "app/mcp_contract.py": "80019e742e738ee5cb81de4c0edf04dd52eb7c4daa0c30d09459f8cb8d228e3b",
+    "app/mcp_server.py": "9aae146a78415c93177d30de7083cdfd3aaeb481d1b8cfa557798b75e2110fa6",
+    "app/services/library_db.py": "9cbee97f93f1cc52c65ea23b7a6f435746a6e898d524da218fd54ef33cd5d1d8",
+    "app/services/question_intent.py": "5225dce91ebc84cfc137f7bf62397f0de409649768341c0f42a2b5bb50cbda1e",
+    "app/services/spelling_search.py": "43748bbff3fdbe8a766a13de10e7de3a8da678fd3fdc1eb0a791f92cf2f574bd",
+    "tests/test_mcp_contract.py": "47a12f092aff70e239222225844c7373c16a86069019d89693fbebda39a08510",
+    "tests/test_release_21022.py": "0bafa2d68a77d8d510d39c891d98641cd42e43d85fb51ca5545729cb6ec8fbf2"
   }
 }

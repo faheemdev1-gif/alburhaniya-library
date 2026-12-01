@@ -116,9 +116,26 @@ def livelihood_intent(query):
  return 'provision' in plan(query)['recognized']
 
 
+# Interrogatives that make an Arabic sentence a question wherever they stand
+# ("أخي أساء إلي فكيف أضبط لساني؟", "عند الدعاء ... هل يستقبل ...").
+_INTERROGATIVES = frozenset(normalize_search_text(word, level='broad') for word in (
+ 'هل','فهل','وهل','كيف','فكيف','وكيف','لماذا','ولماذا','فلماذا','متى','ومتى','فمتى',
+ 'أين','وأين','فأين','بأي','بم','بماذا','ماذا','فماذا','وماذا'))
+_URDU_LETTERS = frozenset('ےیٹڈڑںھہپچگژۓ')
+
+
 def is_question(query):
  from app.services.query_language import question_frame
- return len(safe_tokens(query))>=2 and (bool(question_frame(query)) or bool(__import__('re').search(r'^إذا\b.+(?:فكيف|فهل)',query)) or len(safe_tokens(query)) > 3 and bool(plan(query)['groups']) or any(query.startswith(frame+' ') for frame in FRAMES))
+ tokens=safe_tokens(query)
+ if len(tokens)<2:return False
+ if (bool(question_frame(query)) or bool(__import__('re').search(r'^إذا\b.+(?:فكيف|فهل)',query))
+     or len(tokens) > 3 and bool(plan(query)['groups']) or any(query.startswith(frame+' ') for frame in FRAMES)):
+  return True
+ # An Arabic sentence (not Urdu, whose questions are glossed separately)
+ # that ends in a question mark or contains an interrogative is a question.
+ if any(char in _URDU_LETTERS for char in query):return False
+ if len(tokens)>=3 and query.strip().endswith(('؟','?')):return True
+ return any(normalize_search_text(token,level='broad') in _INTERROGATIVES for token in query.split())
 
 
 def discovery_phrases(queries,limit=6):

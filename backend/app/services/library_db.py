@@ -1424,8 +1424,14 @@ def search(
     min_tier: int | None = None,
     whole_word: bool = True,
     _audit_candidates: bool = False,
+    _candidate_cap: int | None = None,
 ) -> list[dict]:
-    """Arabic FTS search with explicit modes, ranking, and safe diversity."""
+    """Arabic FTS search with explicit modes, ranking, and safe diversity.
+
+    ``_candidate_cap`` is for discovery callers only (hybrid search): it keeps
+    the best-BM25 candidate pages instead of validating every page that shares
+    one common word.  Census and literal modes never pass it.
+    """
     raw_queries = queries or ([query] if query else [])
     expression = _fts_expression(raw_queries, operator, search_mode)
     if not expression:
@@ -1474,7 +1480,10 @@ def search(
         WHERE pages_fts MATCH ?
     """ + filters
     params = [expression, *filter_params]
-    if apply_diversity:
+    if _candidate_cap:
+        sql = base + " ORDER BY relevance, p.book_id, p.seq LIMIT ?"
+        params.append(int(_candidate_cap))
+    elif apply_diversity:
         order = _ranking_order(ranking, diversified=True)
         sql = """WITH matched AS (""" + base + """), ranked AS (
             SELECT *, ROW_NUMBER() OVER (
@@ -1775,6 +1784,11 @@ def hybrid_search(**kwargs) -> list[dict]:
         call["queries"] = concept_queries if mode == "any_word" else queries
         if mode == "any_word":
             call["operator"] = "OR"
+        if mode != "exact_phrase":
+            # A long question shares common words (النبي, الله, هل) with
+            # thousands of pages; validating all of them took 10-18 s.  Keep
+            # the best-BM25 candidates, several times the scoring pool.
+            call["_candidate_cap"] = max(pool * 3, 750)
         for rank, row in enumerate(search(**call), start=1):
             key = (row["book_id"], row["seq"])
             rrf_scores[key] = rrf_scores.get(key, 0.0) + weight / (60 + rank)

@@ -477,6 +477,69 @@ def _explicit_count_details(
     }
 
 
+def _supplement_question_rows(rows, raw_queries, *, limit, offset, semantic_first=False, **scope):
+    """Blend anchored semantic neighbours into question answers.
+
+    The question pipeline finds passages that share the question's wording or
+    a curated concept; the multilingual vectors find paraphrased answers it
+    cannot see (measured on the live server: e.g. the abdāl question and the
+    qibla-or-Prophet question were answered only by the vectors).  The first
+    question hit keeps rank 1, then the lists alternate, so an answer the
+    pipeline ranks 1-3 stays in the first five.  Semantic rows pass the same
+    lexical-anchor gate as default mode and stay labelled ``semantic`` and
+    unverified.
+    """
+    from app.core.query_terms import is_urdu
+    from app.services import question_search
+    from app.services import semantic_search as semantic
+    state = question_search.SEARCH_STATE.get() or {}
+    if offset:
+        return rows
+    # An Arabic question the pipeline rejected outright (its rarest subject
+    # word never meets the rest, e.g. الهاتف + الصلاة) is an abstention, not
+    # a gap to fill.  Urdu questions are different: the Arabic pipeline cannot
+    # read most Urdu wording, so an empty Urdu result is a gap.
+    if not rows and not any(is_urdu(query) for query in raw_queries):
+        return rows
+    if not semantic.semantic_available():
+        return rows
+    try:
+        extra = semantic.auto_search(
+            query=raw_queries[0], queries=raw_queries, limit=limit + 1, offset=0,
+            search_mode="exact_phrase", **scope,
+        )
+    except Exception:  # supplementing must never break a question answer
+        import logging
+        logging.getLogger(__name__).exception("semantic supplement failed")
+        return rows
+    seen = {(row["book_id"], row["seq"]) for row in rows}
+    vector_pages = {(row["book_id"], row["seq"]) for row in extra}
+    extra = [row for row in extra
+             if row.get("match_type") == "semantic" and (row["book_id"], row["seq"]) not in seen]
+    # A page both methods found independently is the strongest candidate:
+    # those question hits go first, in the pipeline's own order.
+    agreed = [row for row in rows if (row["book_id"], row["seq"]) in vector_pages]
+    if agreed:
+        rows = agreed + [row for row in rows if (row["book_id"], row["seq"]) not in vector_pages]
+    if not extra:
+        return rows
+    # An Urdu question with no recognised Arabic gloss reaches the Arabic
+    # pipeline as Urdu words; its hits are the weaker list, so the vectors lead.
+    first, second = (extra, rows) if semantic_first else (rows, extra)
+    merged = []
+    for pair in zip(first, second):
+        merged.extend(pair)
+    longer = first if len(first) > len(second) else second
+    merged.extend(longer[min(len(first), len(second)):])
+    merged = merged[: limit + 1]
+    for rank, row in enumerate(merged, start=1):
+        row["rank"] = rank
+    added = sum(1 for row in merged[:limit] if row.get("match_type") == "semantic")
+    if added:
+        state["semantic_supplement"] = added
+    return merged
+
+
 @mcp.tool(structured_output=True, meta=TOOL_META)
 @safe_tool_call
 @navigation_scope
@@ -692,6 +755,15 @@ def search_library(
                 row["original_queries"] = raw_queries
                 row["reformulated_query"] = question_queries[0]
                 row["reformulation_method"] = "urdu_to_arabic_discovery"
+        from app.core.query_terms import is_urdu
+        rows = _supplement_question_rows(
+            rows, raw_queries, limit=limit, offset=offset, operator=operator,
+            semantic_first=not translated and any(is_urdu(q) for q in raw_queries),
+            ranking=ranking, book_ids=book_ids, source_code=source_code,
+            page_from=page_from, page_to=page_to, context_chars=context_chars,
+            diversify_books=diversify_books, max_per_book=max_per_book,
+            qasida_number=qasida_number, min_tier=min_tier, whole_word=whole_word,
+        )
     search_args = dict(
         query=query,
         queries=raw_queries,

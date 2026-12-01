@@ -4,20 +4,40 @@ from pathlib import Path
 from app.core.arabic_utils import normalize_alef, normalize_search_text
 
 
+# Hamza seats: مسؤول/مسئول, شؤون/شئون, سؤال/سءال are one word written on a
+# different seat.  Discovery folds the seats; literal counts never do.
+_SEATS = "ؤئء"
+_SEAT_FOLD = str.maketrans({"ؤ": "ء", "ئ": "ء"})
+
+
+def _fold(token):
+    return normalize_alef(token).translate(_SEAT_FOLD)
+
+
+def _seat_variants(token):
+    if not any(char in _SEATS for char in token) or sum(char in _SEATS for char in token) > 3:
+        return {token}
+    options = [(_SEATS if char in _SEATS else char) for char in token]
+    return {"".join(parts) for parts in product(*options)}
+
+
 def variants(query, db):
     tokens = normalize_search_text(query).split()
     if not tokens or len(tokens) > 8:
         return [query]
     path = Path(db.get_settings().library_db_path).resolve()
     stamp = path.stat()
-    vocabulary = db._spelling_subset(str(path), stamp.st_mtime_ns, stamp.st_size,
-                                     tuple(sorted({normalize_search_text(token, level="broad") for token in tokens})))
+    spellings = {token: _seat_variants(token) for token in tokens}
+    keys = {normalize_search_text(variant, level="broad")
+            for token in tokens for variant in spellings[token]}
+    vocabulary = db._spelling_subset(str(path), stamp.st_mtime_ns, stamp.st_size, tuple(sorted(keys)))
     groups = []
     for token in tokens:
-        broad = normalize_search_text(token, level='broad')
         forms = {token}
-        forms.update(form for form in vocabulary.get(broad, ())
-                     if normalize_alef(form) == normalize_alef(token))
+        for variant in spellings[token]:
+            broad = normalize_search_text(variant, level='broad')
+            forms.update(form for form in vocabulary.get(broad, ())
+                         if _fold(form) == _fold(token))
         groups.append(sorted(forms))
     size = 1
     for group in groups:

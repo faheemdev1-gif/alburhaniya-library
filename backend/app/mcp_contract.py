@@ -7,7 +7,7 @@ import json
 from typing import Any
 
 
-SERVER_VERSION = "2.10.21"
+SERVER_VERSION = "2.10.22"
 TOOL_CONTRACT_VERSION = "15.1"
 TOOL_CONTRACT_ID = "alburhaniya-tools-v15"
 
@@ -101,14 +101,11 @@ def contract_metadata(tools: Iterable[str] | None = None) -> dict[str, Any]:
     from app.services.traffic_metrics import traffic_summary
     return {
         "changes_since_previous":[
-            "Dīwān ornament **---***---** is no longer treated as a footnote rule; 328 hidden bayts are searchable and counted",
-            "Default auto mode lists every verified exact hit, then terms, then word-form hits, in match_mode=exact order, before any semantic neighbour",
-            "Semantic neighbours must mention corpus-attested query words; absent or nonsensical topics now return no results",
-            "semantic_auto supports check_completeness through its exact-phrase component",
-            "Hamza-free multi-word phrases (الا ان اولياء الله) find their hamza spellings",
-            "The 141 verbatim repeated b06 pages are cited but searched and counted once",
-            "Two-letter lexemes no longer expand to ك/ف false friends (سر vs كسره)",
-            "ما هي/ما هو questions use the same frame as ما ...; Urdu fallback searches only corpus words"],
+            "Arabic questions with an interrogative anywhere or a final question mark use the question pipeline",
+            "Question answers alternate with lexically anchored semantic neighbours; Urdu gaps are filled by the vectors",
+            "Hamza-seat spellings (مسؤول/مسئول, شؤون/شئون) are found by spelling discovery",
+            "Hybrid discovery validates the best BM25 candidates only; long questions no longer take 10-18 s",
+            "The semantic model is loaded and warmed at startup instead of on the first search"],
         "known_issues":[
             "No independent held-out Direct@5 or 10/10 rating established",
             "Domain lexicon and automated support labels remain unreviewed and uncalibrated",
