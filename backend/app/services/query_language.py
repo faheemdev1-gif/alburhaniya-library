@@ -199,6 +199,14 @@ def question_frame(query):
  retain the older parser. Source-attested aliases remain discovery-only.
  """
  q=query.strip(' ؟?')
+ # "ما هي فائدة الذكر" asks the same thing as "ما فائدة الذكر": the copula
+ # هي/هو only links the interrogative to its predicate.  Parse the question
+ # without it when that yields a recognised frame.
+ copula=re.match(r'^ما\s+(?:هي|هو|هى)\s+(\S+\s+\S.*)$',q)
+ if copula:
+  frame=question_frame('ما '+copula.group(1))
+  if frame:
+   return dict(frame,frame_words=['ما',q.split()[1]]+[w for w in frame.get('frame_words',[]) if w!='ما'])
  patterns=(
   ('importance',r'^ما\s+أهمية\s+(.+?)(?:\s+ل(?:لسالك|لمريد))?$'),
   ('stance',r'^ما\s+(?:موقف|رأي)\s+(?:الشيخ|مولانا)\s+من\s+(.+)$'),
@@ -234,8 +242,19 @@ def question_frame(query):
  return parse_frame(query)
 
 
+def without_copula(query):
+ """Drop هي/هو in "ما هي فائدة ..." when the rest is a known question frame."""
+ q=query.strip(' ؟?')
+ match=re.match(r'^ما\s+(?:هي|هو|هى)\s+(\S+\s+\S.*)$',q)
+ if not match:return query
+ rewritten='ما '+match.group(1)
+ if any(len(frame.split())>=2 and rewritten.startswith(frame+' ') for frame in FRAMES if frame not in {'ما هي','ما هو'}):
+  return rewritten
+ return query
+
+
 def subject_phrase(query):
- query=query.strip(' ؟?')
+ query=without_copula(query).strip(' ؟?')
  subjects=comparison_subjects(query)
  if subjects:return ' و'.join(subjects)
  frame=question_frame(query)
@@ -267,6 +286,7 @@ def subject_phrase(query):
  query=re.sub(r'^ب(?=الأعيان|المعنى|المقصود)', '', query)
  return ' '.join(strip_attached_preposition(t) for t in query.split())
 def language_plan(query,keep_terms=()):
+ query=without_copula(query)
  keep={normalize_search_text(t,level='broad') for t in keep_terms}
  frame=question_frame(query)
  source=(' '.join(frame['slots']) if frame and (not frame.get('policy_version') or frame['intent'] in {'condition','signs','identity'}) else subject_phrase(query))

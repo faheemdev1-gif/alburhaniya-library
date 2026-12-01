@@ -134,7 +134,7 @@ def slim_response(payload,*,detail='summary',ultra=False):
             for key in ('source_author','compiler','authorship_mode'):meta.pop(key,None)
         payload['book_metadata_tool']='get_book'
     if detail!='full':
-        for key in ('path','phrase_search_counts','dropped_function_words','candidate_counts','route_funnels','rejections','funnel','candidate_manifest','page_funnel'):
+        for key in ('path','phrase_search_counts','dropped_function_words','candidate_counts','route_funnels','rejections','funnel','candidate_manifest','page_funnel','semantic_filter'):
             payload.pop(key,None)
         if payload.get('retrieval_completeness',{}).get('status')=='not_checked':
             payload.pop('retrieval_completeness',None)

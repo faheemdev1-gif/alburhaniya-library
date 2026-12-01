@@ -55,7 +55,8 @@ _QASIDA_HEADING_RE = re.compile(
 )
 _COMPARISON_PREFIXES = ("وال", "فال", "بال", "كال", "لل", "ال")
 _ARABIC_BOUNDARY = r"[\u0621-\u06ff]"
-_FOOTNOTE_SEPARATOR_RE = re.compile(r"(?:_{5,}|ـ{5,}|-{8,})")
+# Footnote detection is shared with the index builder; see app/core/footnotes.py.
+from app.core.footnotes import footnote_boundary as _footnote_boundary  # noqa: E402
 _QURAN_RANGE_RE = re.compile(
     r"]\s*([^\]\[]*[\u0621-\u06ff][^\]\[]]{6,800}?)\s*\["
     r"|﴿([^﴿﴾]{3,800})﴾"
@@ -182,7 +183,7 @@ def _build_highlight_regex(
             for c in word
         ]
         word_patterns.append(_DIACRITIC_CLASS.join(parts) + _DIACRITIC_CLASS)
-    pattern = r"(?:[\s\u060c\u061b\u061f،؛؟.,:;!()\[\]{}]+)".join(word_patterns)
+    pattern = r"(?:[\s\u060c\u061b\u061f،؛؟.,:;!()\[\]{}\-–—*٭]+)".join(word_patterns)
     if whole_word:
         pattern = rf"(?<![\w\u064b-\u065f]){pattern}(?![\w\u064b-\u065f])"
     return re.compile(pattern, re.IGNORECASE)
@@ -218,7 +219,7 @@ def _build_exact_variant_regex(
                 normalization_level=normalization_level).pattern
             for variant in conjunction_variants(safe_term_variants(word))
         ) + ")")
-    separator = r"(?:[\s\u060c\u061b\u061f،؛؟.,:;!()\[\]{}]+)"
+    separator = r"(?:[\s\u060c\u061b\u061f،؛؟.,:;!()\[\]{}\-–—*٭]+)"
     phrase = separator.join(groups)
     if whole_word:
         phrase = rf"(?<!{_ARABIC_BOUNDARY}){phrase}(?!{_ARABIC_BOUNDARY})"
@@ -233,8 +234,8 @@ def _indexable_text(text: str) -> str:
 @lru_cache(maxsize=8192)
 def _indexable_cached(text: str, include_toc: bool) -> str:
     """Cache pure source transformations, separately for each navigation scope."""
-    marker = _FOOTNOTE_SEPARATOR_RE.search(text)
-    value = text[:marker.start()].rstrip() if marker else text
+    boundary = _footnote_boundary(text)
+    value = text[:boundary].rstrip() if boundary is not None else text
     from app.core.evidence_blocks import body_text
     return value if include_toc else body_text(value)
 
@@ -253,7 +254,7 @@ def content_types(text: str) -> list[str]:
         values.add("quran")
     if _HADITH_RANGE_RE.search(text or ""):
         values.add("hadith")
-    if _FOOTNOTE_SEPARATOR_RE.search(text or ""):
+    if _footnote_boundary(text or "") is not None:
         values.add("footnote")
     return sorted(values)
 
@@ -274,8 +275,8 @@ def evidence_type(text: str, start: int, end: int) -> str:
     heading = _QASIDA_HEADING_RE.search(text or "")
     if heading and heading.start() < end and heading.end() > start:
         return "heading"
-    marker = _FOOTNOTE_SEPARATOR_RE.search(text or "")
-    if marker and start >= marker.start():
+    boundary = _footnote_boundary(text or "")
+    if boundary is not None and start >= boundary:
         return "footnote"
     return "body"
 
@@ -448,9 +449,8 @@ def get_page(book_id: str, seq: int) -> dict | None:
     d["content_types"] = content_types(d["text"])
     from app.core.evidence_blocks import blocks
     d["evidence_blocks"] = blocks(d["text"], d["block_type"])
-    footnote = _FOOTNOTE_SEPARATOR_RE.search(d["text"])
-    if footnote:
-        boundary = footnote.start()
+    boundary = _footnote_boundary(d["text"])
+    if boundary is not None:
         d["evidence_blocks"] = [dict(block, end=min(block['end'], boundary))
                                 for block in d["evidence_blocks"] if block['start'] < boundary]
         d["evidence_blocks"].append({'type': 'footnote', 'start': boundary, 'end': len(d['text'])})
@@ -461,7 +461,36 @@ def get_page(book_id: str, seq: int) -> dict | None:
         d["text_errata"] = errata
     d["has_prev"] = seq > 1
     d["has_next"] = seq < d["total_pages"]
+    repeat = repeated_pages().get((book_id, seq))
+    if repeat:
+        original, relation = repeat
+        d["repeated_source_page"] = {
+            "duplicate_of": f"{book_id}-p{original}",
+            "relation": relation,
+            "searchable": False,
+            "note": "The digitised source repeats this page verbatim; search and counts use the first occurrence.",
+        }
     return d
+
+
+def repeated_pages() -> dict[tuple[str, int], tuple[int, str]]:
+    """(book_id, seq) -> (first seq, relation) for verbatim repeated pages."""
+    path = get_settings().library_db_path
+    try:
+        stamp = os.stat(path).st_mtime_ns
+    except OSError:
+        stamp = None
+    return _repeated_pages_cached(path, stamp)
+
+
+@lru_cache(maxsize=2)
+def _repeated_pages_cached(path, stamp) -> dict[tuple[str, int], tuple[int, str]]:
+    try:
+        rows = _connection().execute(
+            "SELECT book_id, seq, duplicate_of_seq, relation FROM duplicate_pages").fetchall()
+    except sqlite3.Error:
+        return {}
+    return {(r[0], r[1]): (r[2], r[3]) for r in rows}
 
 
 
@@ -507,6 +536,16 @@ def _page_texts(keys: Iterable[tuple[str, int]]) -> dict[tuple[str, int], str]:
 _PROCLITICS = ("وال", "فال", "بال", "كال", "لل", "ال", "و", "ف", "ب", "ل", "ك")
 _LEXEME_PREFIXES = ("", "ال", "و", "ف", "ب", "ل", "ك", "وال", "فال", "بال", "كال", "لل")
 _LEXEME_SUFFIXES = ("", "ه", "ها", "هم", "هن", "ك", "كم", "كما", "كن", "نا", "يه", "يات")
+# With a two-letter stem, a bare ك or ف proclitic usually spells a different
+# three-letter word: ك+سر is كسر "break" (كَسْرَه), ف+سر is فسر "explain".
+# Those two are not expanded for short stems; the article forms still are.
+_SHORT_STEM_EXCLUDED_PREFIXES = frozenset({"ك", "ف"})
+
+
+def _lexeme_prefixes(stem: str) -> tuple[str, ...]:
+    if len(stem) <= 2:
+        return tuple(p for p in _LEXEME_PREFIXES if p not in _SHORT_STEM_EXCLUDED_PREFIXES)
+    return _LEXEME_PREFIXES
 
 
 def _hybrid_safe_tokens(text: str) -> list[str]:
@@ -619,7 +658,7 @@ def _lexeme_index_forms(query: str) -> list[str]:
     forms = set(safe_term_variants(words[0]))
     keys = tuple(sorted({normalize_search_text(prefix + stem + suffix, level="broad")
                          for stem in _lexeme_stems(words[0])
-                         for prefix in _LEXEME_PREFIXES for suffix in _LEXEME_SUFFIXES}))
+                         for prefix in _lexeme_prefixes(stem) for suffix in _LEXEME_SUFFIXES}))
     vocabulary = _spelling_subset(path, stat.st_mtime_ns, stat.st_size, keys)
     for values in vocabulary.values():
         forms.update(values)
@@ -687,21 +726,20 @@ def _pattern_for_query(
     stems = _lexeme_stems(words[0])
     if normalize_search_text(words[0], level="safe").endswith("ة"):
         stems=[stem[:-1]+"ة" if stem.endswith("ه") else stem for stem in stems]
-    stem_patterns = []
-    for stem in stems:
-        chars = [_tolerant_char_pattern(c, normalization_level="safe" if stem.endswith("ة") else "broad") for c in stem]
-        stem_patterns.append(_DIACRITIC_CLASS.join(chars) + _DIACRITIC_CLASS)
     def word_pattern(word: str) -> str:
         return _DIACRITIC_CLASS.join(
             _tolerant_char_pattern(c, normalization_level="broad") for c in word
         ) + _DIACRITIC_CLASS
-    prefix_patterns = [word_pattern(p) for p in _LEXEME_PREFIXES if p]
     suffix_patterns = [word_pattern(s) for s in _LEXEME_SUFFIXES if s]
-    prefix = "(?:" + "|".join(prefix_patterns) + ")?"
     suffix = "(?:" + "|".join(suffix_patterns) + ")?"
+    stem_patterns = []
+    for stem in stems:
+        chars = [_tolerant_char_pattern(c, normalization_level="safe" if stem.endswith("ة") else "broad") for c in stem]
+        prefix = "(?:" + "|".join(word_pattern(p) for p in _lexeme_prefixes(stem) if p) + ")?"
+        stem_patterns.append(prefix + _DIACRITIC_CLASS.join(chars) + _DIACRITIC_CLASS)
     start_boundary = rf"(?<!{_ARABIC_BOUNDARY})" if whole_word else ""
     boundary = rf"(?!{_ARABIC_BOUNDARY})" if whole_word else ""
-    broad = start_boundary + prefix + "(?:" + "|".join(stem_patterns) + ")" + suffix + boundary
+    broad = start_boundary + "(?:" + "|".join(stem_patterns) + ")" + suffix + boundary
     literal = _build_exact_variant_regex(query, whole_word=whole_word).pattern
     return re.compile("(?:" + literal + "|" + broad + ")", re.IGNORECASE)
 
@@ -1669,10 +1707,28 @@ def hybrid_search(**kwargs) -> list[dict]:
     raw_queries = kwargs.get("queries") or ([kwargs.get("query")] if kwargs.get("query") else [])
     queries = list(raw_queries)
     filtered_queries = []
+    from app.core.query_terms import attested_terms, is_urdu, urdu_search_terms
+    urdu_reformulations = []
     for query in queries:
-        words = _hybrid_safe_tokens(query)
+        if is_urdu(query):
+            # Urdu sentences are mostly Urdu function words around a few
+            # Arabic loanwords.  Searching every Urdu particle as an any-word
+            # alternative cost 10-15 s and added nothing the Arabic corpus can
+            # match; keep only words the corpus actually contains.
+            words = list(urdu_search_terms(query))
+            if not words:
+                continue
+            urdu_reformulations.append((
+                " ".join(words),
+                "urdu_attested_terms" if attested_terms(query) else "urdu_concept_gloss",
+            ))
+        else:
+            words = _hybrid_safe_tokens(query)
         if words:
             filtered_queries.append(" ".join(words))
+    if not filtered_queries and any(is_urdu(query) for query in queries):
+        record_candidates(())
+        return []
     queries = filtered_queries or queries
     limit = int(kwargs.get("limit", 10))
     offset = int(kwargs.get("offset", 0))
@@ -1792,6 +1848,10 @@ def hybrid_search(**kwargs) -> list[dict]:
         row["score_kind"] = "hybrid_evidence"
         row["match_id"] = f"{row['book_id']}-p{row['seq']}-c{chunk_starts[key]}"
         row["match_type"] = "hybrid"
+        if urdu_reformulations:
+            row["reformulated_query"] = " | ".join(q for q, _ in urdu_reformulations)
+            row["reformulation_method"] = "+".join(dict.fromkeys(m for _, m in urdu_reformulations))
+            row["answer_verified"] = False
         page_text = page_texts.get(key)
         if page_text is not None:
             row["snippet"] = _evidence_excerpt(

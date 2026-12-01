@@ -49,6 +49,11 @@ def _init_search_backend():
     logger.info("library.db found at %s ✓", s.library_db_path)
     from app.services.concept_links import prepare_patterns
     prepare_patterns()
+    # Compile the question-intent concept patterns once at startup.  Built
+    # lazily they cost ~4.5 s on the first multi-word query of every worker.
+    from app.services.question_intent import CONCEPTS, concept_regex
+    for name in CONCEPTS:
+        concept_regex(name)
 
 
 @asynccontextmanager

@@ -174,7 +174,6 @@ _TOC_MIN_ENTRY_DENSITY = 0.004
 _PRINTED_PAGE_FOOTER = re.compile(
     r"(?:\[\s*([0-9٠-٩۰-۹]{1,4})\s*\]|-\s*([0-9٠-٩۰-۹]{1,4})\s*-)\s*$"
 )
-_FOOTNOTE_SEPARATOR = re.compile(r"(?:_{5,}|ـ{5,}|-{8,})")
 _DIWAN_QASIDA_COUNT = 95
 _DIWAN_BAYT_COUNT = 2682
 _DIWAN_ORDINAL_DIGEST = "c354110999fb08d95a8d8d090fa63cc9eb47ddb62e4ea77e25b7261b66676a8d"
@@ -210,8 +209,8 @@ def _source_footer_page(text: str) -> str | None:
 
 def _indexable_text(text: str) -> str:
     """Exclude only explicit end-footnote sections from FTS/census text."""
-    marker = _FOOTNOTE_SEPARATOR.search(text or "")
-    return text[:marker.start()].rstrip() if marker else (text or "")
+    from app.core.footnotes import without_footnotes
+    return without_footnotes(text or "")
 
 
 def _qasida_bayt_count(text: str) -> int | None:
@@ -498,6 +497,24 @@ def _build_database():
     duplicates = conn.execute("SELECT book_id,printed_page FROM pages WHERE printed_page IS NOT NULL GROUP BY book_id,printed_page HAVING COUNT(*)>1").fetchall()
     for book_id, printed in duplicates:
         conn.execute("UPDATE pages SET citation_label=citation_label || ' [الموضع ' || book_id || '-p' || seq || '؛ ترقيم مطبوع مكرر]' WHERE book_id=? AND printed_page=?",(book_id,printed))
+    # Verbatim repeated page runs (b06 seq 519-659 = seq 378-518).  They stay
+    # citable in `pages` but are kept out of every search index below.
+    from app.core.duplicates import detect_duplicate_pages
+    conn.execute(
+        "CREATE TABLE duplicate_pages (page_id INTEGER PRIMARY KEY, book_id TEXT NOT NULL, "
+        "seq INTEGER NOT NULL, duplicate_of_seq INTEGER NOT NULL, relation TEXT NOT NULL)"
+    )
+    for (book_id,) in conn.execute("SELECT DISTINCT book_id FROM pages").fetchall():
+        book_pages = conn.execute(
+            "SELECT seq, text FROM pages WHERE book_id=? ORDER BY seq", (book_id,)
+        ).fetchall()
+        for seq, original, relation in detect_duplicate_pages(book_pages):
+            conn.execute(
+                "INSERT INTO duplicate_pages SELECT id, book_id, seq, ?, ? FROM pages "
+                "WHERE book_id=? AND seq=?", (original, relation, book_id, seq),
+            )
+    repeated = conn.execute("SELECT book_id, COUNT(*) FROM duplicate_pages GROUP BY book_id").fetchall()
+    print("Repeated source pages excluded from search:", dict(repeated) or "none")
     from app.core.evidence_blocks import blocks
     conn.execute("CREATE TABLE evidence_blocks (page_id INTEGER, start_char INTEGER, end_char INTEGER, block_type TEXT, PRIMARY KEY(page_id,start_char))")
     for row in conn.execute("SELECT id,text,block_type FROM pages").fetchall():
@@ -512,7 +529,10 @@ def _build_database():
 
     # NOTE: only `pages` feeds the FTS index. Grades / notes / authors
     # deliberately stay out of it.
-    conn.execute("INSERT INTO pages_fts(rowid, norm_text) SELECT id, norm_text FROM pages")
+    conn.execute(
+        "INSERT INTO pages_fts(rowid, norm_text) SELECT id, norm_text FROM pages "
+        "WHERE id NOT IN (SELECT page_id FROM duplicate_pages)"
+    )
     conn.commit()
     conn.execute("PRAGMA optimize")
     conn.close()

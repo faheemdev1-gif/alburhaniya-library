@@ -14,9 +14,16 @@ def build_discovery_indexes(conn):
  conn.execute('CREATE TABLE discovery_meta(key TEXT PRIMARY KEY,value TEXT)')
  df=Counter();pairs=Counter();examples={};count=0;qa=0;digest=hashlib.sha256()
  rows=conn.execute('SELECT id,text,block_type FROM pages ORDER BY id').fetchall()
+ # Verbatim repeated pages (see app.core.duplicates) are indexed once; the
+ # corpus digest still covers every page.
+ repeated=set()
+ if conn.execute("SELECT 1 FROM sqlite_master WHERE name='duplicate_pages'").fetchone():
+  repeated={r[0] for r in conn.execute('SELECT page_id FROM duplicate_pages')}
  from app.core.evidence_blocks import blocks
  for page_id,text,kind in rows:
-  digest.update(f'{page_id}\0{text}'.encode());df.update(set(safe_tokens(normalize_search_text(text,level='broad'))))
+  digest.update(f'{page_id}\0{text}'.encode())
+  if page_id in repeated:continue
+  df.update(set(safe_tokens(normalize_search_text(text,level='broad'))))
   for block in blocks(text,kind):
    body=text[block['start']:block['end']]
    if block['type']=='toc':

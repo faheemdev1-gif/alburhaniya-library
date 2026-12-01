@@ -82,16 +82,22 @@ def build_chunk_metadata(conn: sqlite3.Connection, *, commit=True) -> tuple[list
     inserts = []
     vector_index = 0
     from app.core.evidence_blocks import HEADER
-    from app.services.library_db import _FOOTNOTE_SEPARATOR_RE
+    from app.core.footnotes import footnote_boundary
+    repeated = set()
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE name='duplicate_pages'").fetchone():
+        repeated = set(conn.execute("SELECT book_id, seq FROM duplicate_pages").fetchall())
     for row in rows:
         page_text = row[9]
         corpus_hash.update(row[0].encode("utf-8"))
         corpus_hash.update(str(row[1]).encode("ascii"))
         corpus_hash.update(page_text.encode("utf-8"))
-        footnote = _FOOTNOTE_SEPARATOR_RE.search(page_text)
+        footnote = footnote_boundary(page_text)
         toc = HEADER.search(page_text)
         for chunk in split_semantic_chunks(page_text):
-            if footnote and chunk.end_char > footnote.start():
+            if (row[0], row[1]) in repeated:
+                # A verbatim repeat of an earlier page; never a separate hit.
+                evidence_scope = "duplicate"
+            elif footnote is not None and chunk.end_char > footnote:
                 evidence_scope = "footnote"
             elif row[11] == "toc" or (toc and chunk.end_char > toc.start()):
                 evidence_scope = "navigation"

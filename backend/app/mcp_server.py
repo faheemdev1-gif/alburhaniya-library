@@ -307,6 +307,7 @@ def get_page(
             "bayt_from", "bayt_to", "block_type", "canonical_book_id",
             "edition_relation", "searchable_by_default", "page_id",
             "pagination_status", "pagination_warning", "evidence_blocks", "text_errata",
+            "repeated_source_page",
         ):
             if page.get(field) is not None:
                 result[field] = page[field]
@@ -723,6 +724,7 @@ def search_library(
 
     if effective_match_mode == "auto" and not question_mode:
         from app.services import semantic_search as semantic
+        semantic.LAST_SEMANTIC_FILTER.set(None)
         rows = []
         if semantic.semantic_available():
             rows = semantic.auto_search(
@@ -734,6 +736,7 @@ def search_library(
                 diversify_books=diversify_books, max_per_book=max_per_book,
                 qasida_number=qasida_number, min_score=min_score,
                 min_tier=min_tier, whole_word=whole_word,
+                _audit_exact=audit_requested,
             )
             if rows:
                 effective_match_mode = "semantic_auto"
@@ -799,6 +802,24 @@ def search_library(
             whole_word=whole_word, book_ids=book_ids, source_code=source_code,
             page_from=page_from, page_to=page_to, qasida_number=qasida_number,
             min_tier=min_tier,
+        )
+
+    elif audit_requested and effective_match_mode == "semantic_auto":
+        # Default mode places every verified exact hit ahead of semantic
+        # neighbours, so its literal coverage can be audited exactly like
+        # match_mode="exact" using the exact component's candidate set.
+        completeness = db.retrieval_completeness(
+            raw_queries, "exact_phrase", operator=operator,
+            candidate_ids=candidate_snapshot() if candidate_snapshot() is not None else set(),
+            per_query_candidates=query_candidate_snapshot(),
+            whole_word=whole_word, book_ids=book_ids, source_code=source_code,
+            page_from=page_from, page_to=page_to, qasida_number=qasida_number,
+            min_tier=min_tier,
+        )
+        completeness["audited_component"] = "exact_phrase"
+        completeness["scope_note"] = (
+            "semantic_auto ranks verified exact hits first; this audit covers the "
+            "literal phrase component. Semantic neighbours are discovery, not census."
         )
 
     elif audit_requested and effective_match_mode == "hybrid" and candidate_snapshot() is not None:
@@ -868,6 +889,10 @@ def search_library(
         ):
             payload["evidence_strength"] = "weak"
             payload["answer_verified"] = False
+        if effective_match_mode in {"semantic_auto", "reformulated"}:
+            from app.services.semantic_search import LAST_SEMANTIC_FILTER
+            if LAST_SEMANTIC_FILTER.get() is not None:
+                payload["semantic_filter"] = LAST_SEMANTIC_FILTER.get()
         from app.services.evidence_units import INDEX_VERSION
         from app.services.concept_links import VERSION as LEXICON_VERSION
         from app.services.intent_frames import VERSION as FRAME_VERSION

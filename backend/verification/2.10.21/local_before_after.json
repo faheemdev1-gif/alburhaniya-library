@@ -1,0 +1,702 @@
+{
+ "scope": "Local before/after checks, 2.10.20 (as uploaded) vs 2.10.21. Semantic rows use the packaged E5 vectors with a proxy query embedding (the E5 model could not be downloaded in the build environment); lexical rows use the shipped lexical path.",
+ "before_2_10_20": {
+  "auto:روبوتات بنفسجية تطبخ في الفضاء": {
+   "mode": "semantic_auto",
+   "strength": "weak",
+   "status": "candidates",
+   "completeness": "not_supported",
+   "hits": [
+    [
+     "b45-p5-c4450",
+     "semantic"
+    ],
+    [
+     "b10-p242-c371",
+     "semantic"
+    ],
+    [
+     "b27-p119-c0",
+     "semantic"
+    ],
+    [
+     "b41-p62-c0",
+     "semantic"
+    ],
+    [
+     "b21-p1-c369",
+     "semantic"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "secondary"
+   ]
+  },
+  "auto:کمپیوٹر": {
+   "mode": "semantic_auto",
+   "strength": "weak",
+   "status": "candidates",
+   "completeness": "not_supported",
+   "hits": [
+    [
+     "b07-p88-c375",
+     "semantic"
+    ],
+    [
+     "b10-p101-c369",
+     "semantic"
+    ],
+    [
+     "b07-p62-c0",
+     "semantic"
+    ],
+    [
+     "b10-p98-c368",
+     "semantic"
+    ],
+    [
+     "b01-p154-c7028",
+     "semantic"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "secondary"
+   ]
+  },
+  "auto:شراب الوصل": {
+   "mode": "semantic_auto",
+   "strength": null,
+   "status": "candidates",
+   "completeness": "not_supported",
+   "hits": [
+    [
+     "b23-p288-c91",
+     "terms"
+    ],
+    [
+     "b20-p12-c1193",
+     "terms"
+    ],
+    [
+     "b22-p20-c1154",
+     "terms"
+    ],
+    [
+     "b24-p182-c1307",
+     "terms"
+    ],
+    [
+     "b23-p105-c254",
+     "exact"
+    ]
+   ],
+   "sources": [
+    "secondary",
+    "secondary",
+    "secondary",
+    "secondary",
+    "secondary"
+   ]
+  },
+  "auto:شَرَابُ الْوَصْلِ": {
+   "mode": "semantic_auto",
+   "strength": null,
+   "status": "candidates",
+   "completeness": "not_supported",
+   "hits": [
+    [
+     "b23-p288-c91",
+     "terms"
+    ],
+    [
+     "b20-p12-c1193",
+     "terms"
+    ],
+    [
+     "b22-p20-c1154",
+     "terms"
+    ],
+    [
+     "b24-p182-c1307",
+     "terms"
+    ],
+    [
+     "b23-p105-c254",
+     "exact"
+    ]
+   ],
+   "sources": [
+    "secondary",
+    "secondary",
+    "secondary",
+    "secondary",
+    "secondary"
+   ]
+  },
+  "auto:التوبة النصوح": {
+   "mode": "semantic_auto",
+   "strength": null,
+   "status": "candidates",
+   "completeness": "not_supported",
+   "hits": [
+    [
+     "b16-p55-c675",
+     "exact"
+    ],
+    [
+     "b07-p153-c0",
+     "semantic"
+    ],
+    [
+     "b07-p133-c369",
+     "semantic"
+    ],
+    [
+     "b10-p187-c371",
+     "semantic"
+    ],
+    [
+     "b39-p285-c737",
+     "semantic"
+    ]
+   ],
+   "sources": [
+    "secondary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ]
+  },
+  "auto:heart purification by remembrance": {
+   "mode": "semantic_auto",
+   "strength": "weak",
+   "status": "candidates",
+   "completeness": "not_supported",
+   "hits": [
+    [
+     "b14-p236-c366",
+     "semantic"
+    ],
+    [
+     "b14-p229-c363",
+     "semantic"
+    ],
+    [
+     "b44-p37-c7755",
+     "semantic"
+    ],
+    [
+     "b44-p39-c5179",
+     "semantic"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ]
+  },
+  "exact:شراب الوصل": {
+   "hits": [
+    [
+     "b39-p16-c271",
+     "exact"
+    ],
+    [
+     "b39-p12-c417",
+     "exact"
+    ],
+    [
+     "b14-p1-c9",
+     "exact"
+    ],
+    [
+     "b14-p3-c15",
+     "exact"
+    ],
+    [
+     "b44-p8-c7117",
+     "exact"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ]
+  },
+  "lexical:الا ان اولياء الله": {
+   "mode": "terms",
+   "ms": 58,
+   "hits": [
+    [
+     "b06-p503-c514",
+     "terms"
+    ],
+    [
+     "b06-p644-c514",
+     "terms"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "lexical:ما هي فائدة الذكر": {
+   "mode": "reformulated",
+   "ms": 190,
+   "hits": [
+    [
+     "b11-p45-c48",
+     "reformulated"
+    ],
+    [
+     "b07-p167-c1002",
+     "reformulated"
+    ],
+    [
+     "b01-p133-c647",
+     "reformulated"
+    ],
+    [
+     "b24-p108-c1396",
+     "reformulated"
+    ],
+    [
+     "b17-p53-c2",
+     "reformulated"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "lexical:ما فائدة الذكر": {
+   "mode": "reformulated",
+   "ms": 718,
+   "hits": [
+    [
+     "b39-p288-c1035",
+     "exact"
+    ],
+    [
+     "b39-p106-c24",
+     "exact"
+    ],
+    [
+     "b07-p167-c220",
+     "exact"
+    ],
+    [
+     "b07-p168-c112",
+     "exact"
+    ],
+    [
+     "b13-p39-c128",
+     "exact"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "lexical:مرید کو اپنے شیخ کے ساتھ کیسا ادب رکھنا چاہیے": {
+   "mode": "reformulated",
+   "ms": 14297,
+   "hits": [],
+   "status": "no_relevant_evidence"
+  },
+  "lexical:دل کی صفائی کیسے ہو سکتی ہے": {
+   "mode": "reformulated",
+   "ms": 552,
+   "hits": [],
+   "status": "no_relevant_evidence"
+  },
+  "b06_repeat": {
+   "hits": [
+    [
+     "b06-p503-c3",
+     "spelling_discovery"
+    ],
+    [
+     "b06-p644-c3",
+     "spelling_discovery"
+    ],
+    [
+     "b06-p361-c226",
+     "spelling_discovery"
+    ],
+    [
+     "b06-p189-c109",
+     "spelling_discovery"
+    ]
+   ],
+   "literal_matching_pages": 4
+  },
+  "lexeme_sir": {
+   "matches_kasrah": true,
+   "matches_fassara": true,
+   "literal_matching_pages": 314,
+   "literal_occurrences": 400
+  },
+  "diwan_hidden_bayt": {
+   "hits": [],
+   "literal_matching_pages": 0
+  },
+  "diwan_census_allah": {
+   "literal_occurrences": 245,
+   "literal_matching_pages": 122
+  }
+ },
+ "after_2_10_21": {
+  "auto:روبوتات بنفسجية تطبخ في الفضاء": {
+   "mode": "reformulated",
+   "strength": "weak",
+   "status": "no_relevant_evidence",
+   "completeness": "not_supported",
+   "hits": [],
+   "sources": []
+  },
+  "auto:کمپیوٹر": {
+   "mode": "reformulated",
+   "strength": "weak",
+   "status": "no_relevant_evidence",
+   "completeness": "not_supported",
+   "hits": [],
+   "sources": []
+  },
+  "auto:شراب الوصل": {
+   "mode": "semantic_auto",
+   "strength": null,
+   "status": "candidates",
+   "completeness": "ok",
+   "hits": [
+    [
+     "b39-p16-c271",
+     "exact"
+    ],
+    [
+     "b39-p12-c417",
+     "exact"
+    ],
+    [
+     "b14-p1-c9",
+     "exact"
+    ],
+    [
+     "b14-p3-c15",
+     "exact"
+    ],
+    [
+     "b44-p8-c7117",
+     "exact"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ]
+  },
+  "auto:شَرَابُ الْوَصْلِ": {
+   "mode": "semantic_auto",
+   "strength": null,
+   "status": "candidates",
+   "completeness": "ok",
+   "hits": [
+    [
+     "b39-p16-c271",
+     "exact"
+    ],
+    [
+     "b39-p12-c417",
+     "exact"
+    ],
+    [
+     "b14-p1-c9",
+     "exact"
+    ],
+    [
+     "b14-p3-c15",
+     "exact"
+    ],
+    [
+     "b44-p8-c7117",
+     "exact"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ]
+  },
+  "auto:التوبة النصوح": {
+   "mode": "semantic_auto",
+   "strength": null,
+   "status": "candidates",
+   "completeness": "ok",
+   "hits": [
+    [
+     "b16-p55-c675",
+     "exact"
+    ],
+    [
+     "b24-p182-c365",
+     "semantic"
+    ],
+    [
+     "b24-p208-c370",
+     "semantic"
+    ]
+   ],
+   "sources": [
+    "secondary",
+    "secondary",
+    "secondary"
+   ]
+  },
+  "auto:heart purification by remembrance": {
+   "mode": "semantic_auto",
+   "strength": "weak",
+   "status": "candidates",
+   "completeness": "ok",
+   "hits": [
+    [
+     "b14-p236-c366",
+     "semantic"
+    ],
+    [
+     "b14-p229-c363",
+     "semantic"
+    ],
+    [
+     "b44-p37-c7755",
+     "semantic"
+    ],
+    [
+     "b44-p39-c5179",
+     "semantic"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ]
+  },
+  "exact:شراب الوصل": {
+   "hits": [
+    [
+     "b39-p16-c271",
+     "exact"
+    ],
+    [
+     "b39-p12-c417",
+     "exact"
+    ],
+    [
+     "b14-p1-c9",
+     "exact"
+    ],
+    [
+     "b14-p3-c15",
+     "exact"
+    ],
+    [
+     "b44-p8-c7117",
+     "exact"
+    ]
+   ],
+   "sources": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ]
+  },
+  "lexical:الا ان اولياء الله": {
+   "mode": "spelling_discovery",
+   "ms": 124,
+   "hits": [
+    [
+     "b39-p1-c373",
+     "spelling_discovery"
+    ],
+    [
+     "b10-p194-c1046",
+     "spelling_discovery"
+    ],
+    [
+     "b32-p110-c938",
+     "spelling_discovery"
+    ],
+    [
+     "b23-p177-c1042",
+     "spelling_discovery"
+    ],
+    [
+     "b25-p350-c1052",
+     "spelling_discovery"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "lexical:ما هي فائدة الذكر": {
+   "mode": "reformulated",
+   "ms": 676,
+   "hits": [
+    [
+     "b39-p288-c1035",
+     "exact"
+    ],
+    [
+     "b39-p106-c24",
+     "exact"
+    ],
+    [
+     "b07-p167-c220",
+     "exact"
+    ],
+    [
+     "b07-p168-c112",
+     "exact"
+    ],
+    [
+     "b13-p39-c128",
+     "exact"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "lexical:ما فائدة الذكر": {
+   "mode": "reformulated",
+   "ms": 506,
+   "hits": [
+    [
+     "b39-p288-c1035",
+     "exact"
+    ],
+    [
+     "b39-p106-c24",
+     "exact"
+    ],
+    [
+     "b07-p167-c220",
+     "exact"
+    ],
+    [
+     "b07-p168-c112",
+     "exact"
+    ],
+    [
+     "b13-p39-c128",
+     "exact"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "lexical:مرید کو اپنے شیخ کے ساتھ کیسا ادب رکھنا چاہیے": {
+   "mode": "hybrid",
+   "ms": 4817,
+   "hits": [
+    [
+     "b42-p92-c22",
+     "hybrid"
+    ],
+    [
+     "b37-p31-c485",
+     "hybrid"
+    ],
+    [
+     "b07-p119-c182",
+     "hybrid"
+    ],
+    [
+     "b23-p23-c83",
+     "hybrid"
+    ],
+    [
+     "b01-p128-c3551",
+     "hybrid"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "lexical:دل کی صفائی کیسے ہو سکتی ہے": {
+   "mode": "hybrid",
+   "ms": 1047,
+   "hits": [
+    [
+     "b11-p53-c154",
+     "hybrid"
+    ],
+    [
+     "b39-p262-c355",
+     "hybrid"
+    ],
+    [
+     "b21-p279-c126",
+     "hybrid"
+    ],
+    [
+     "b30-p13-c1050",
+     "hybrid"
+    ],
+    [
+     "b44-p12-c2975",
+     "hybrid"
+    ]
+   ],
+   "status": "candidates"
+  },
+  "b06_repeat": {
+   "hits": [
+    [
+     "b06-p503-c3",
+     "spelling_discovery"
+    ],
+    [
+     "b06-p361-c226",
+     "spelling_discovery"
+    ],
+    [
+     "b06-p189-c109",
+     "spelling_discovery"
+    ]
+   ],
+   "literal_matching_pages": 3
+  },
+  "lexeme_sir": {
+   "matches_kasrah": false,
+   "matches_fassara": false,
+   "literal_matching_pages": 317,
+   "literal_occurrences": 403
+  },
+  "diwan_hidden_bayt": {
+   "hits": [
+    [
+     "b14-p7-c702",
+     "exact"
+    ]
+   ],
+   "literal_matching_pages": 1
+  },
+  "diwan_census_allah": {
+   "literal_occurrences": 284,
+   "literal_matching_pages": 133
+  }
+ }
+}

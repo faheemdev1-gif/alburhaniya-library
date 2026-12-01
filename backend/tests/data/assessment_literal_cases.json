@@ -1,5 +1,5 @@
 {
-  "basis": "Independent Unicode source-token census, article-only variants; this is not an expert relevance benchmark. Frozen before release testing.",
+  "basis": "Independent Unicode source-token census, article-only variants; this is not an expert relevance benchmark. Frozen before release testing. Refreshed in 2.10.21: pages whose matches sat after the Dīwān ornament (**---***---**) or after non-footnote section rules were previously hidden as footnotes; each added page was verified to have its match in text the old separator rule excluded.",
   "cases": [
     {
       "query": "طمأنينة",
@@ -32,9 +32,10 @@
         "b14-p184",
         "b14-p245",
         "b14-p40",
-        "b14-p74"
+        "b14-p74",
+        "b14-p80"
       ],
-      "expected_literal_occurrences": 5,
+      "expected_literal_occurrences": 6,
       "split": "development"
     },
     {
@@ -72,11 +73,13 @@
         "b14-p216",
         "b14-p218",
         "b14-p221",
+        "b14-p73",
+        "b14-p75",
         "b14-p77",
         "b14-p81",
         "b14-p90"
       ],
-      "expected_literal_occurrences": 12,
+      "expected_literal_occurrences": 14,
       "split": "development"
     },
     {
@@ -126,6 +129,7 @@
       ],
       "expected_literal_pages": [
         "b14-p103",
+        "b14-p104",
         "b14-p114",
         "b14-p117",
         "b14-p124",
@@ -137,7 +141,7 @@
         "b14-p71",
         "b14-p90"
       ],
-      "expected_literal_occurrences": 13,
+      "expected_literal_occurrences": 14,
       "split": "development"
     },
     {
@@ -263,6 +267,7 @@
         "b13-p39",
         "b13-p41",
         "b13-p42",
+        "b14-p130",
         "b14-p71",
         "b15-p17",
         "b17-p155",
@@ -292,6 +297,7 @@
         "b23-p144",
         "b23-p58",
         "b23-p84",
+        "b24-p17",
         "b24-p175",
         "b24-p18",
         "b24-p237",
@@ -316,6 +322,7 @@
         "b40-p10",
         "b40-p20",
         "b40-p6",
+        "b41-p120",
         "b41-p20",
         "b41-p22",
         "b41-p23",
@@ -334,7 +341,7 @@
         "b45-p6",
         "b45-p9"
       ],
-      "expected_literal_occurrences": 198,
+      "expected_literal_occurrences": 201,
       "split": "development"
     },
     {
@@ -503,9 +510,10 @@
         "b14-p122",
         "b14-p188",
         "b14-p192",
-        "b14-p199"
+        "b14-p199",
+        "b14-p75"
       ],
-      "expected_literal_occurrences": 4,
+      "expected_literal_occurrences": 5,
       "split": "development"
     },
     {
@@ -523,9 +531,12 @@
         "b14"
       ],
       "expected_literal_pages": [
-        "b14-p6"
+        "b14-p125",
+        "b14-p32",
+        "b14-p6",
+        "b14-p7"
       ],
-      "expected_literal_occurrences": 1,
+      "expected_literal_occurrences": 4,
       "split": "development"
     },
     {
@@ -567,18 +578,20 @@
         "b14-p249",
         "b14-p250",
         "b14-p254",
+        "b14-p36",
         "b14-p39",
         "b14-p4",
         "b14-p42",
         "b14-p46",
         "b14-p55",
+        "b14-p56",
         "b14-p58",
         "b14-p61",
         "b14-p92",
         "b14-p95",
         "b14-p96"
       ],
-      "expected_literal_occurrences": 39,
+      "expected_literal_occurrences": 42,
       "split": "development"
     },
     {
@@ -591,6 +604,7 @@
         "b14-p102",
         "b14-p118",
         "b14-p135",
+        "b14-p136",
         "b14-p175",
         "b14-p176",
         "b14-p178",
@@ -602,11 +616,12 @@
         "b14-p40",
         "b14-p47",
         "b14-p69",
+        "b14-p78",
         "b14-p79",
         "b14-p80",
         "b14-p95"
       ],
-      "expected_literal_occurrences": 19,
+      "expected_literal_occurrences": 22,
       "split": "development"
     },
     {
@@ -620,12 +635,15 @@
         "b14-p179",
         "b14-p19",
         "b14-p207",
+        "b14-p209",
         "b14-p218",
+        "b14-p25",
         "b14-p39",
+        "b14-p45",
         "b14-p60",
         "b14-p61"
       ],
-      "expected_literal_occurrences": 10,
+      "expected_literal_occurrences": 13,
       "split": "development"
     },
     {
@@ -646,6 +664,7 @@
       ],
       "expected_literal_pages": [
         "b14-p102",
+        "b14-p144",
         "b14-p169",
         "b14-p173",
         "b14-p22",
@@ -653,7 +672,7 @@
         "b14-p235",
         "b14-p96"
       ],
-      "expected_literal_occurrences": 7,
+      "expected_literal_occurrences": 8,
       "split": "development"
     },
     {
@@ -740,7 +759,7 @@
         "b44-p48",
         "b45-p16"
       ],
-      "expected_literal_occurrences": 140,
+      "expected_literal_occurrences": 144,
       "split": "development"
     },
     {
@@ -789,6 +808,7 @@
         "b23-p260",
         "b23-p261",
         "b24-p176",
+        "b24-p250",
         "b24-p251",
         "b24-p252",
         "b24-p278",
@@ -808,7 +828,7 @@
         "b44-p38",
         "b44-p48"
       ],
-      "expected_literal_occurrences": 100,
+      "expected_literal_occurrences": 101,
       "split": "development"
     },
     {
@@ -822,6 +842,7 @@
         "b10-p150",
         "b10-p74",
         "b14-p246",
+        "b14-p27",
         "b17-p185",
         "b20-p253",
         "b20-p254",
@@ -838,7 +859,7 @@
         "b42-p86",
         "b45-p14"
       ],
-      "expected_literal_occurrences": 25,
+      "expected_literal_occurrences": 26,
       "split": "holdout"
     },
     {
@@ -869,12 +890,13 @@
         "b14-p53",
         "b14-p57",
         "b14-p63",
+        "b14-p7",
         "b14-p71",
         "b14-p74",
         "b14-p77",
         "b14-p99"
       ],
-      "expected_literal_occurrences": 14,
+      "expected_literal_occurrences": 15,
       "split": "holdout"
     },
     {
@@ -888,9 +910,11 @@
         "b14-p119",
         "b14-p132",
         "b14-p142",
+        "b14-p144",
         "b14-p156",
         "b14-p205",
         "b14-p233",
+        "b14-p28",
         "b14-p4",
         "b14-p57",
         "b14-p58",
@@ -900,7 +924,7 @@
         "b14-p89",
         "b14-p90"
       ],
-      "expected_literal_occurrences": 18,
+      "expected_literal_occurrences": 20,
       "split": "holdout"
     },
     {
@@ -912,6 +936,7 @@
         "b14-p10",
         "b14-p101",
         "b14-p103",
+        "b14-p104",
         "b14-p105",
         "b14-p106",
         "b14-p110",
@@ -919,7 +944,9 @@
         "b14-p117",
         "b14-p119",
         "b14-p123",
+        "b14-p125",
         "b14-p128",
+        "b14-p130",
         "b14-p131",
         "b14-p133",
         "b14-p135",
@@ -929,6 +956,7 @@
         "b14-p14",
         "b14-p141",
         "b14-p142",
+        "b14-p143",
         "b14-p146",
         "b14-p148",
         "b14-p15",
@@ -975,6 +1003,7 @@
         "b14-p217",
         "b14-p218",
         "b14-p219",
+        "b14-p220",
         "b14-p221",
         "b14-p222",
         "b14-p229",
@@ -989,14 +1018,22 @@
         "b14-p246",
         "b14-p248",
         "b14-p249",
+        "b14-p25",
         "b14-p250",
         "b14-p255",
+        "b14-p27",
+        "b14-p28",
         "b14-p29",
+        "b14-p32",
         "b14-p34",
+        "b14-p36",
         "b14-p37",
         "b14-p44",
+        "b14-p45",
         "b14-p48",
+        "b14-p49",
         "b14-p50",
+        "b14-p52",
         "b14-p53",
         "b14-p54",
         "b14-p55",
@@ -1018,7 +1055,7 @@
         "b14-p97",
         "b14-p98"
       ],
-      "expected_literal_occurrences": 170,
+      "expected_literal_occurrences": 200,
       "split": "holdout"
     },
     {
@@ -1027,6 +1064,8 @@
         "b14"
       ],
       "expected_literal_pages": [
+        "b14-p104",
+        "b14-p11",
         "b14-p132",
         "b14-p133",
         "b14-p147",
@@ -1038,14 +1077,17 @@
         "b14-p238",
         "b14-p239",
         "b14-p252",
+        "b14-p36",
         "b14-p50",
         "b14-p61",
         "b14-p69",
+        "b14-p7",
         "b14-p74",
         "b14-p79",
+        "b14-p80",
         "b14-p82"
       ],
-      "expected_literal_occurrences": 23,
+      "expected_literal_occurrences": 29,
       "split": "holdout"
     },
     {
@@ -1061,6 +1103,7 @@
         "b14-p159",
         "b14-p190",
         "b14-p228",
+        "b14-p73",
         "b16-p12",
         "b16-p58",
         "b20-p142",
@@ -1131,7 +1174,7 @@
         "b39-p270",
         "b45-p10"
       ],
-      "expected_literal_occurrences": 117,
+      "expected_literal_occurrences": 118,
       "split": "holdout"
     },
     {

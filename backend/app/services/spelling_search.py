@@ -22,10 +22,38 @@ def variants(query, db):
     size = 1
     for group in groups:
         size *= len(group)
-    # Bound query expansion rather than silently returning an incomplete census.
-    if size > 128:
-        return [query]
-    return [' '.join(parts) for parts in product(*groups)]
+    if size <= 128:
+        return [' '.join(parts) for parts in product(*groups)]
+    # Common particles (الا, ان, الله) each have several hamza spellings, so a
+    # four-word Qur'anic phrase easily exceeds the bound.  Keep only spellings
+    # whose adjacent word pairs actually occur in the corpus.  Nothing that
+    # can match is lost: every occurrence of a full phrase contains all of its
+    # adjacent pairs.  The expansion stays bounded; past the bound we fall back
+    # to the original spelling rather than return an incomplete set, and the
+    # exact search that follows still validates every phrase on the page.
+    chained = _chain_variants(groups, db)
+    return chained if chained else [query]
+
+
+def _bigram_exists(db, left, right, cache):
+    key = (left, right)
+    if key not in cache:
+        expression = db._fts_expression([f"{left} {right}"], "OR", "exact_phrase")
+        cache[key] = bool(expression) and db._connection().execute(
+            "SELECT 1 FROM pages_fts WHERE pages_fts MATCH ? LIMIT 1", [expression],
+        ).fetchone() is not None
+    return cache[key]
+
+
+def _chain_variants(groups, db, bound=128):
+    partials = [[form] for form in groups[0]]
+    cache = {}
+    for group in groups[1:]:
+        partials = [p + [form] for p in partials for form in group
+                    if _bigram_exists(db, p[-1], form, cache)]
+        if not partials or len(partials) > bound:
+            return None
+    return [' '.join(parts) for parts in partials]
 
 
 def search(raw_queries, *, db, **kwargs):

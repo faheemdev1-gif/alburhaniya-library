@@ -244,6 +244,9 @@ def semantic_search(
             "score_kind": "semantic_cosine", "rank": rank,
             "semantic_score": round(raw_score, 6),
             "citation_verified": False, "verification_required": True,
+            # Internal: full chunk text for the lexical-anchor gate in
+            # auto_search.  Removed before any response is built.
+            "_anchor_text": text,
         }
         start, end = _optional_field(row, "start_char"), _optional_field(row, "end_char")
         if start is not None and end is not None:
@@ -262,6 +265,11 @@ def _coverage(query: str, text: str) -> float:
     return sum(1 for term in terms if term in normalized) / len(terms)
 
 
+# Verified literal evidence first, then word-form discovery, then semantic
+# neighbours.  Semantic hits only fill slots that lexical evidence leaves open.
+_FUSION_TIER = {"exact": 0, "terms": 1, "lexeme": 2, "hybrid": 2}
+
+
 def combine_candidates(
     query: str,
     lexical_groups: Iterable[tuple[str, list[dict]]],
@@ -276,24 +284,28 @@ def combine_candidates(
             key = (row["book_id"], row["seq"])
             item = candidates.setdefault(key, {
                 "row": row, "lexical_score": 0.0, "semantic_score": 0.0,
-                "exact": False,
+                "exact": False, "lexical": False,
             })
-            if lexical_priority.get(match_type, 0) > lexical_priority.get(
+            if not item["lexical"] or lexical_priority.get(match_type, 0) > lexical_priority.get(
                 item["row"].get("match_type"), 0
             ):
                 item["row"] = row
-            item["lexical_score"] = max(item["lexical_score"], float(row["score"]))
+                # Score of the strongest evidence kind, not a max across kinds:
+                # BM25 and proximity scores are not on one scale.  A common
+                # exact hit may legitimately score 0.0 and is still lexical.
+                item["lexical_score"] = float(row["score"])
+                item["lexical"] = True
             item["exact"] = item["exact"] or match_type == "exact"
 
     for row in semantic_rows:
         key = (row["book_id"], row["seq"])
         item = candidates.setdefault(key, {
             "row": row, "lexical_score": 0.0, "semantic_score": 0.0,
-            "exact": False,
+            "exact": False, "lexical": False,
         })
         if float(row["semantic_score"]) > item["semantic_score"]:
             item["semantic_score"] = float(row["semantic_score"])
-            if not item["lexical_score"]:
+            if not item["lexical"]:
                 item["row"] = row
 
     ranked = []
@@ -302,11 +314,17 @@ def combine_candidates(
         quality = _coverage(query, row.get("snippet", ""))
         semantic = item["semantic_score"]
         lexical = item["lexical_score"]
-        if item["exact"]:
-            final = 0.60 * lexical + 0.30 * semantic + 0.10 * quality
+        if item["lexical"]:
+            # A lexical hit keeps its own evidence score and score_kind, so
+            # default mode orders exact hits exactly as match_mode="exact"
+            # does (including primary_first).  Semantic similarity is reported
+            # alongside but cannot demote a literal page below commentary
+            # that merely sits closer in embedding space.
+            final = lexical
         else:
-            final = 0.55 * semantic + 0.35 * lexical + 0.10 * quality
+            final = 0.55 * semantic + 0.10 * quality
         row["_combined_score"] = max(0.0, final)
+        row["_fusion_tier"] = _FUSION_TIER.get(row.get("match_type"), 3)
         if semantic:
             row["semantic_score"] = round(semantic, 6)
         if row.get("match_type") != "semantic":
@@ -316,22 +334,72 @@ def combine_candidates(
         ranked.append(row)
 
     ranked.sort(key=lambda row: (
-        -row["_combined_score"], row["source_tier"], row["book_id"], row["seq"]
+        row["_fusion_tier"], -row["_combined_score"], row["source_tier"],
+        row["book_id"], row["seq"],
     ))
     for row in ranked:
         row["score"] = round(min(1.0, row.pop("_combined_score")), 6)
-        row["score_kind"] = "auto_fusion"
+        if row["_fusion_tier"] == 3:
+            row["score_kind"] = "auto_fusion"
     return ranked
 
 
+# Per-request record of the semantic gate, reported with detail=full.
+from contextvars import ContextVar
+LAST_SEMANTIC_FILTER: ContextVar[dict | None] = ContextVar("last_semantic_filter", default=None)
+
+
+def _anchored_semantic_rows(
+    query: str, rows: list[dict], *, phrase_attested: bool = False,
+) -> tuple[list[dict], dict]:
+    """Keep semantic-only rows that mention enough corpus-attested query words.
+
+    A semantic neighbour that shares none (or, for Arabic multi-word queries,
+    too few) of the query's attested words is unrelated text that merely sits
+    close in embedding space: an absent topic must abstain, not return filler.
+    When the whole phrase occurs verbatim in the books (التوبة النصوح), the
+    topic is attested and one shared word is enough for a neighbour.
+    """
+    from app.core.query_terms import anchor_hits, semantic_gate
+    terms, need, applies = semantic_gate(query)
+    if applies and phrase_attested and need != float("inf"):
+        need = min(need, 1)
+    if not applies:
+        return rows, {"gate": "not_applicable_non_arabic_script",
+                      "semantic_candidates": len(rows), "semantic_rejected": 0}
+    kept = []
+    for row in rows:
+        row["_anchor_hits"] = anchor_hits(terms, row.get("_anchor_text") or row.get("snippet", ""))
+        if row["_anchor_hits"] >= need:
+            kept.append(row)
+    report = {
+        "gate": "lexical_anchor",
+        "anchor_terms": list(terms),
+        "required_anchors": None if need == float("inf") else int(need),
+        "semantic_candidates": len(rows),
+        "semantic_rejected": len(rows) - len(kept),
+    }
+    return kept, report
+
+
 def auto_search(**kwargs) -> list[dict]:
-    """Exact + terms + lexeme + semantic candidate union and reranking."""
+    """Exact + terms + lexeme + semantic candidate union and reranking.
+
+    Ordering contract (2.10.21):
+    1. verified exact hits, then terms hits, then lexeme/word-form hits, each
+       group ordered by the requested ranking (primary_first by default);
+    2. semantic-only neighbours only after every lexical hit, and only when
+       they pass the lexical-anchor gate.  If nothing passes and no lexical
+       evidence exists the function returns [] so the caller can report
+       "no relevant evidence" instead of plausible-looking filler.
+    """
     from app.services import library_db as db
 
     raw_queries = kwargs.get("queries") or ([kwargs.get("query")] if kwargs.get("query") else [])
     combined_query = " ".join(q for q in raw_queries if q)
     limit = int(kwargs.get("limit", 10))
     offset = int(kwargs.get("offset", 0))
+    audit = bool(kwargs.pop("_audit_exact", False))
     pool = min(max((offset + limit) * 6, 40), 200)
     base = dict(kwargs)
     base.update(limit=pool, offset=0, diversify_books=False)
@@ -340,6 +408,9 @@ def auto_search(**kwargs) -> list[dict]:
     groups = []
     for match_type, mode in (("exact", "exact_phrase"), ("terms", "all_words")):
         call = dict(base, search_mode=mode)
+        if audit and match_type == "exact":
+            # Record the exact component's candidates for retrieval_completeness.
+            call["_audit_candidates"] = True
         groups.append((match_type, db.search(**call)))
     if len(normalized_tokens(combined_query)) == 1:
         groups.append(("lexeme", db.search(**dict(base, search_mode="lexeme"))))
@@ -354,11 +425,22 @@ def auto_search(**kwargs) -> list[dict]:
         min_score=None,
     )
     rows = combine_candidates(combined_query, groups, semantic_rows)
+    lexical = [row for row in rows if row["_fusion_tier"] < 3]
+    semantic_only, report = _anchored_semantic_rows(
+        combined_query, [row for row in rows if row["_fusion_tier"] == 3],
+        phrase_attested=bool(groups[0][1]))
+    LAST_SEMANTIC_FILTER.set(report)
 
-    if kwargs.get("ranking") in {"book_order", "chronological"}:
-        rows.sort(key=lambda row: (row["book_id"], row["seq"]))
-    elif kwargs.get("ranking") == "primary_first":
-        rows.sort(key=db.primary_first_sort_key)
+    ranking = kwargs.get("ranking")
+    if ranking in {"book_order", "chronological"}:
+        rows = sorted(lexical + semantic_only, key=lambda row: (row["book_id"], row["seq"]))
+    else:
+        key = db.primary_first_sort_key if ranking == "primary_first" else (
+            lambda row: (-row["score"], row["source_tier"], row["book_id"], row["seq"]))
+        lexical.sort(key=lambda row: (row["_fusion_tier"], key(row)))
+        # Neighbours sharing more of the query's words come first.
+        semantic_only.sort(key=lambda row: (-row.get("_anchor_hits", 0), key(row)))
+        rows = lexical + semantic_only
 
     if kwargs.get("diversify_books", True) and not (
         kwargs.get("book_ids") and len(kwargs["book_ids"]) == 1
@@ -374,6 +456,10 @@ def auto_search(**kwargs) -> list[dict]:
     requested_min = max(0.0, min(float(kwargs.get("min_score") or 0.0), 1.0))
     if requested_min > 0.0:
         rows = [row for row in rows if row["score"] >= requested_min]
+    for row in rows:
+        row.pop("_fusion_tier", None)
+        row.pop("_anchor_text", None)
+        row.pop("_anchor_hits", None)
     page = rows[offset: offset + limit]
     for rank, row in enumerate(page, start=offset + 1):
         row["rank"] = rank

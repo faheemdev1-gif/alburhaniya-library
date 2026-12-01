@@ -1,0 +1,3342 @@
+{
+ "scope": "Top-5 hit on the 62 unique 2.10.20 retrieval-check questions (verification/2.10.20/retrieval_checks.json). 'lexical' = semantic index off; 'harness' = packaged vectors with proxy query embeddings.",
+ "runs": {
+  "lexical": {
+   "before": [
+    {
+     "group": "original",
+     "query": "ما العلامات التي تدل على صدق المريد في الطريق",
+     "rank": 1,
+     "ms": 2795,
+     "returned": [
+      "b07-p138",
+      "b07-p132",
+      "b45-p3",
+      "b42-p14",
+      "b44-p46"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم يُعرف المريد الصادق في سلوكه؟",
+     "rank": 1,
+     "ms": 2669,
+     "returned": [
+      "b07-p138",
+      "b44-p46",
+      "b42-p14",
+      "b01-p119",
+      "b23-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يجمع السالك بين خشية الله والأمل في عفوه",
+     "rank": 1,
+     "ms": 318,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يوازن المريد بين خوفه من الله ورجائه في المغفرة؟",
+     "rank": 2,
+     "ms": 618,
+     "returned": [
+      "b09-p88",
+      "b37-p156",
+      "b07-p150",
+      "b16-p28",
+      "b16-p27"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ماذا ينال من يحب سيدنا محمد",
+     "rank": 2,
+     "ms": 733,
+     "returned": [
+      "b27-p43",
+      "b01-p62",
+      "b01-p143",
+      "b21-p220",
+      "b12-p174"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما ثمرة محبة النبي صلى الله عليه وسلم؟",
+     "rank": 3,
+     "ms": 504,
+     "returned": [
+      "b12-p174",
+      "b29-p80",
+      "b01-p62",
+      "b27-p43",
+      "b07-p250"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما شروط التوبة حتى لا تكون مجرد كلام باللسان",
+     "rank": 2,
+     "ms": 491,
+     "returned": [
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6",
+      "b01-p159"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ماذا يلزم التائب سوى الاستغفار بلسانه؟",
+     "rank": 3,
+     "ms": 316,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل البيع والشراء يمنعان العبد من ذكر الله بقلبه",
+     "rank": 1,
+     "ms": 418,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b29-p8"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يظل القلب ذاكراً لله أثناء التجارة؟",
+     "rank": 1,
+     "ms": 416,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا آذاني أخ في الطريقة فكيف أجيبه من غير خصومة",
+     "rank": 3,
+     "ms": 557,
+     "returned": [
+      "b07-p143",
+      "b44-p5",
+      "b44-p3",
+      "b24-p260",
+      "b20-p223"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم أرد على أخ أساء إلي حتى لا نتخاصم؟",
+     "rank": null,
+     "ms": 502,
+     "returned": [
+      "b07-p147",
+      "b07-p143",
+      "b31-p22",
+      "b40-p94",
+      "b44-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "لماذا لا يلزم البرهاني بدخول الخلوة",
+     "rank": 1,
+     "ms": 328,
+     "returned": [
+      "b31-p90",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230",
+      "b27-p104"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل الخلوة واجبة على كل مريد برهاني؟",
+     "rank": 1,
+     "ms": 296,
+     "returned": [
+      "b31-p90",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230",
+      "b15-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف أتخلص من حب الثناء وأخلص في عبادتي",
+     "rank": 1,
+     "ms": 352,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعبد الله بإخلاص من غير أن أنتظر مدح الناس؟",
+     "rank": 1,
+     "ms": 222,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما علاقة المواظبة على الفواتح بالاتصال بالمشايخ",
+     "rank": 1,
+     "ms": 656,
+     "returned": [
+      "b37-p67",
+      "b06-p26",
+      "b06-p386",
+      "b07-p304",
+      "b07-p302"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف تقوي قراءة الفواتح صلة المريد بمشايخه؟",
+     "rank": 1,
+     "ms": 368,
+     "returned": [
+      "b37-p67",
+      "b26-p87",
+      "b15-p24",
+      "b30-p92",
+      "b06-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا تركت وردي مدة فهل أعود للاسم الذي كنت فيه",
+     "rank": 1,
+     "ms": 412,
+     "returned": [
+      "b15-p26",
+      "b39-p229",
+      "b39-p94",
+      "b44-p24",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل أستأنف الاسم نفسه بعد انقطاعي عن الورد؟",
+     "rank": 1,
+     "ms": 451,
+     "returned": [
+      "b15-p26",
+      "b41-p109",
+      "b39-p94",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما الذي يميز التوبة النصوح عن مجرد الاستغفار",
+     "rank": 1,
+     "ms": 405,
+     "returned": [
+      "b39-p94",
+      "b13-p11",
+      "b44-p43",
+      "b39-p47",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعرف أن توبتي نصوح وليست استغفاراً باللسان؟",
+     "rank": 4,
+     "ms": 306,
+     "returned": [
+      "b25-p137",
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يحافظ المريد على أدب اللسان عند اختلافه مع إخوانه",
+     "rank": 3,
+     "ms": 346,
+     "returned": [
+      "b07-p143",
+      "b44-p55",
+      "b44-p3",
+      "b24-p260",
+      "b01-p153"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أدب الكلام عند الخلاف بين المريد وإخوانه؟",
+     "rank": 4,
+     "ms": 577,
+     "returned": [
+      "b07-p143",
+      "b44-p20",
+      "b44-p55",
+      "b19-p21",
+      "b05-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون ذكر القلب مع انشغال الجوارح بالعمل",
+     "rank": 1,
+     "ms": 672,
+     "returned": [
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p17",
+      "b41-p75"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يستطيع المرء أن يذكر الله بقلبه وهو يعمل؟",
+     "rank": 1,
+     "ms": 418,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p8",
+      "b29-p42"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما أهمية الخلوة للسالك",
+     "rank": 1,
+     "ms": 526,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "لماذا يلجأ السالك إلى الخلوة؟",
+     "rank": 1,
+     "ms": 205,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b28-p10",
+      "b40-p38",
+      "b31-p80"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون اتصال المريد بالمشايخ بالفواتح",
+     "rank": 1,
+     "ms": 223,
+     "returned": [
+      "b37-p67",
+      "b30-p92",
+      "b27-p1",
+      "b28-p44",
+      "b15-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أثر قراءة الفواتح في الصلة بالشيوخ؟",
+     "rank": 1,
+     "ms": 333,
+     "returned": [
+      "b37-p67",
+      "b15-p24",
+      "b07-p72",
+      "b10-p243",
+      "b06-p386"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يمكن أن تكون المراقبة بديلا عن الخلوة",
+     "rank": 1,
+     "ms": 236,
+     "returned": [
+      "b31-p90",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69",
+      "b31-p115"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل تغني المراقبة عن الاعتزال في الخلوة؟",
+     "rank": 1,
+     "ms": 251,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يبدأ المريد من الاستغفار كلما انقطع عن أوراده",
+     "rank": 1,
+     "ms": 300,
+     "returned": [
+      "b15-p26",
+      "b39-p94",
+      "b41-p21",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "إذا انقطعت أورادي فهل أرجع إلى أول الاستغفار؟",
+     "rank": 1,
+     "ms": 294,
+     "returned": [
+      "b15-p26",
+      "b15-p33",
+      "b39-p94",
+      "b44-p43",
+      "b44-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يكفي أن أقرأ الأوراد وأترك السعي للكسب",
+     "rank": 1,
+     "ms": 300,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يجوز ترك العمل بحجة المواظبة على الأوراد؟",
+     "rank": 2,
+     "ms": 340,
+     "returned": [
+      "b15-p26",
+      "b41-p131"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "بأي شيء يظهر صدق السالك في طريقه؟",
+     "rank": null,
+     "ms": 8365,
+     "returned": [
+      "b24-p65",
+      "b18-p7",
+      "b01-p152",
+      "b25-p330",
+      "b18-p25"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يجتمع الرجاء والخشية في قلب المؤمن؟",
+     "rank": 1,
+     "ms": 252,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما جزاء من أحب رسول الله؟",
+     "rank": null,
+     "ms": 106,
+     "returned": [
+      "b09-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصدق اسم التائب على من يستغفر بلسانه فقط؟",
+     "rank": 3,
+     "ms": 262,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصرف الاشتغال بالبيع عن الذكر بالقلب؟",
+     "rank": 1,
+     "ms": 380,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b29-p8"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "أخي أساء إلي فكيف أضبط لساني عند الرد عليه؟",
+     "rank": null,
+     "ms": 18017,
+     "returned": [],
+     "mode": null
+    },
+    {
+     "group": "fresh",
+     "query": "هل يشترط اعتزال الناس في خلوة عند أهل الطريقة؟",
+     "rank": 1,
+     "ms": 244,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b40-p38",
+      "b31-p80",
+      "b40-p60"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما السبيل إلى إخلاص العبادة وترك انتظار ثناء الناس؟",
+     "rank": 1,
+     "ms": 527,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف تصل الفواتح من يقرؤها بأهل الطريق؟",
+     "rank": null,
+     "ms": 167,
+     "returned": [
+      "b37-p82",
+      "b41-p113",
+      "b39-p114",
+      "b28-p72",
+      "b41-p51"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "انقطعت عن ورد الاسم، فمن أين أستأنف؟",
+     "rank": 1,
+     "ms": 5827,
+     "returned": [
+      "b15-p26",
+      "b41-p109",
+      "b15-p7",
+      "b39-p94",
+      "b44-p50"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما الذي يتطلبه صدق التوبة إضافة إلى قول أستغفر الله؟",
+     "rank": null,
+     "ms": 376,
+     "returned": [
+      "b07-p273",
+      "b07-p120",
+      "b39-p97",
+      "b39-p53"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يتكلم الإخوة عند النزاع من غير أن يؤذي بعضهم بعضا؟",
+     "rank": null,
+     "ms": 410,
+     "returned": [
+      "b05-p17"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يجتمع عمل اليد مع ذكر القلب؟",
+     "rank": 1,
+     "ms": 470,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p37"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما فائدة الخلوة في طريق السلوك؟",
+     "rank": 1,
+     "ms": 204,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b10-p230",
+      "b39-p271",
+      "b32-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما علاقة الفاتحة بصلة السالك بشيخه؟",
+     "rank": 1,
+     "ms": 342,
+     "returned": [
+      "b37-p67",
+      "b06-p26",
+      "b06-p386",
+      "b07-p72",
+      "b10-p243"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل تقوم المراقبة مقام الخلوة؟",
+     "rank": 1,
+     "ms": 282,
+     "returned": [
+      "b31-p90",
+      "b07-p144",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "حين أرجع لأورادي بعد انقطاع أأبدأ من جديد؟",
+     "rank": 1,
+     "ms": 12674,
+     "returned": [
+      "b15-p26",
+      "b32-p138",
+      "b39-p94",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يغنيني الورد عن طلب الرزق؟",
+     "rank": 1,
+     "ms": 195,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچی توبہ کی شرائط کیا ہیں؟",
+     "rank": 3,
+     "ms": 171,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچے مرید کی نشانیاں کیا ہیں؟",
+     "rank": 1,
+     "ms": 423,
+     "returned": [
+      "b07-p138",
+      "b42-p14",
+      "b16-p37",
+      "b01-p119",
+      "b43-p18"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "نبی کریم سے محبت کا کیا اجر ہے؟",
+     "rank": null,
+     "ms": 477,
+     "returned": [
+      "b39-p59",
+      "b39-p190",
+      "b15-p22",
+      "b27-p43",
+      "b40-p63"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "کاروبار کے دوران دل کا ذکر کیسے جاری رکھوں؟",
+     "rank": null,
+     "ms": 5237,
+     "returned": [],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اللہ کے خوف اور امید میں توازن کیسے قائم ہو؟",
+     "rank": null,
+     "ms": 2665,
+     "returned": [],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اخلاص کے ساتھ عبادت کیسے کی جائے؟",
+     "rank": null,
+     "ms": 952,
+     "returned": [],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سلوک میں خلوت کی کیا اہمیت ہے؟",
+     "rank": 1,
+     "ms": 539,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اگر وظیفہ چھوٹ جائے تو دوبارہ کہاں سے شروع کروں؟",
+     "rank": null,
+     "ms": 476,
+     "returned": [],
+     "mode": "reformulated"
+    }
+   ],
+   "after": [
+    {
+     "group": "original",
+     "query": "ما العلامات التي تدل على صدق المريد في الطريق",
+     "rank": 1,
+     "ms": 2076,
+     "returned": [
+      "b07-p138",
+      "b07-p132",
+      "b45-p3",
+      "b42-p14",
+      "b44-p46"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم يُعرف المريد الصادق في سلوكه؟",
+     "rank": 1,
+     "ms": 2183,
+     "returned": [
+      "b07-p138",
+      "b44-p46",
+      "b42-p14",
+      "b01-p119",
+      "b23-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يجمع السالك بين خشية الله والأمل في عفوه",
+     "rank": 1,
+     "ms": 213,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يوازن المريد بين خوفه من الله ورجائه في المغفرة؟",
+     "rank": 2,
+     "ms": 467,
+     "returned": [
+      "b09-p88",
+      "b37-p156",
+      "b07-p150",
+      "b16-p28",
+      "b16-p27"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ماذا ينال من يحب سيدنا محمد",
+     "rank": 2,
+     "ms": 556,
+     "returned": [
+      "b27-p43",
+      "b01-p62",
+      "b01-p143",
+      "b21-p220",
+      "b12-p174"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما ثمرة محبة النبي صلى الله عليه وسلم؟",
+     "rank": 3,
+     "ms": 395,
+     "returned": [
+      "b12-p174",
+      "b29-p80",
+      "b01-p62",
+      "b27-p43",
+      "b07-p250"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما شروط التوبة حتى لا تكون مجرد كلام باللسان",
+     "rank": 2,
+     "ms": 381,
+     "returned": [
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6",
+      "b01-p159"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ماذا يلزم التائب سوى الاستغفار بلسانه؟",
+     "rank": 3,
+     "ms": 246,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل البيع والشراء يمنعان العبد من ذكر الله بقلبه",
+     "rank": 1,
+     "ms": 437,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يظل القلب ذاكراً لله أثناء التجارة؟",
+     "rank": 1,
+     "ms": 357,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا آذاني أخ في الطريقة فكيف أجيبه من غير خصومة",
+     "rank": 3,
+     "ms": 381,
+     "returned": [
+      "b07-p143",
+      "b44-p5",
+      "b44-p3",
+      "b24-p260",
+      "b20-p223"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم أرد على أخ أساء إلي حتى لا نتخاصم؟",
+     "rank": null,
+     "ms": 289,
+     "returned": [
+      "b07-p147",
+      "b07-p143",
+      "b31-p22",
+      "b40-p94",
+      "b44-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "لماذا لا يلزم البرهاني بدخول الخلوة",
+     "rank": 1,
+     "ms": 254,
+     "returned": [
+      "b31-p90",
+      "b31-p122",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل الخلوة واجبة على كل مريد برهاني؟",
+     "rank": 1,
+     "ms": 230,
+     "returned": [
+      "b31-p90",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230",
+      "b15-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف أتخلص من حب الثناء وأخلص في عبادتي",
+     "rank": 1,
+     "ms": 335,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعبد الله بإخلاص من غير أن أنتظر مدح الناس؟",
+     "rank": 1,
+     "ms": 184,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما علاقة المواظبة على الفواتح بالاتصال بالمشايخ",
+     "rank": 1,
+     "ms": 424,
+     "returned": [
+      "b37-p67",
+      "b06-p18",
+      "b06-p26",
+      "b07-p304",
+      "b07-p302"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف تقوي قراءة الفواتح صلة المريد بمشايخه؟",
+     "rank": 1,
+     "ms": 228,
+     "returned": [
+      "b37-p67",
+      "b26-p87",
+      "b15-p24",
+      "b30-p92",
+      "b06-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا تركت وردي مدة فهل أعود للاسم الذي كنت فيه",
+     "rank": 1,
+     "ms": 379,
+     "returned": [
+      "b15-p26",
+      "b39-p229",
+      "b39-p94",
+      "b44-p24",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل أستأنف الاسم نفسه بعد انقطاعي عن الورد؟",
+     "rank": 1,
+     "ms": 299,
+     "returned": [
+      "b15-p26",
+      "b41-p109",
+      "b39-p94",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما الذي يميز التوبة النصوح عن مجرد الاستغفار",
+     "rank": 1,
+     "ms": 375,
+     "returned": [
+      "b39-p94",
+      "b13-p11",
+      "b44-p43",
+      "b39-p47",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعرف أن توبتي نصوح وليست استغفاراً باللسان؟",
+     "rank": 4,
+     "ms": 271,
+     "returned": [
+      "b25-p137",
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يحافظ المريد على أدب اللسان عند اختلافه مع إخوانه",
+     "rank": 3,
+     "ms": 319,
+     "returned": [
+      "b07-p143",
+      "b44-p55",
+      "b44-p3",
+      "b24-p260",
+      "b01-p153"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أدب الكلام عند الخلاف بين المريد وإخوانه؟",
+     "rank": 4,
+     "ms": 475,
+     "returned": [
+      "b07-p143",
+      "b44-p20",
+      "b44-p55",
+      "b19-p21",
+      "b05-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون ذكر القلب مع انشغال الجوارح بالعمل",
+     "rank": 1,
+     "ms": 419,
+     "returned": [
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p17",
+      "b41-p75"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يستطيع المرء أن يذكر الله بقلبه وهو يعمل؟",
+     "rank": 1,
+     "ms": 349,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p8",
+      "b29-p42"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما أهمية الخلوة للسالك",
+     "rank": 1,
+     "ms": 437,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "لماذا يلجأ السالك إلى الخلوة؟",
+     "rank": 1,
+     "ms": 215,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b28-p10",
+      "b40-p38",
+      "b31-p80"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون اتصال المريد بالمشايخ بالفواتح",
+     "rank": 1,
+     "ms": 223,
+     "returned": [
+      "b37-p67",
+      "b30-p92",
+      "b27-p1",
+      "b28-p44",
+      "b15-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أثر قراءة الفواتح في الصلة بالشيوخ؟",
+     "rank": 1,
+     "ms": 298,
+     "returned": [
+      "b37-p67",
+      "b15-p24",
+      "b07-p302",
+      "b07-p72",
+      "b10-p243"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يمكن أن تكون المراقبة بديلا عن الخلوة",
+     "rank": 1,
+     "ms": 285,
+     "returned": [
+      "b31-p90",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69",
+      "b31-p115"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل تغني المراقبة عن الاعتزال في الخلوة؟",
+     "rank": 1,
+     "ms": 352,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يبدأ المريد من الاستغفار كلما انقطع عن أوراده",
+     "rank": 1,
+     "ms": 316,
+     "returned": [
+      "b15-p26",
+      "b39-p94",
+      "b41-p21",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "إذا انقطعت أورادي فهل أرجع إلى أول الاستغفار؟",
+     "rank": 1,
+     "ms": 330,
+     "returned": [
+      "b15-p26",
+      "b15-p33",
+      "b39-p94",
+      "b44-p43",
+      "b44-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يكفي أن أقرأ الأوراد وأترك السعي للكسب",
+     "rank": 1,
+     "ms": 295,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يجوز ترك العمل بحجة المواظبة على الأوراد؟",
+     "rank": 2,
+     "ms": 239,
+     "returned": [
+      "b15-p26",
+      "b41-p131"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "بأي شيء يظهر صدق السالك في طريقه؟",
+     "rank": null,
+     "ms": 8082,
+     "returned": [
+      "b24-p65",
+      "b18-p7",
+      "b01-p152",
+      "b25-p330",
+      "b18-p25"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يجتمع الرجاء والخشية في قلب المؤمن؟",
+     "rank": 1,
+     "ms": 261,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما جزاء من أحب رسول الله؟",
+     "rank": null,
+     "ms": 115,
+     "returned": [
+      "b09-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصدق اسم التائب على من يستغفر بلسانه فقط؟",
+     "rank": 3,
+     "ms": 331,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصرف الاشتغال بالبيع عن الذكر بالقلب؟",
+     "rank": 1,
+     "ms": 378,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "أخي أساء إلي فكيف أضبط لساني عند الرد عليه؟",
+     "rank": null,
+     "ms": 18016,
+     "returned": [],
+     "mode": null
+    },
+    {
+     "group": "fresh",
+     "query": "هل يشترط اعتزال الناس في خلوة عند أهل الطريقة؟",
+     "rank": 1,
+     "ms": 275,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b40-p38",
+      "b31-p80",
+      "b40-p60"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما السبيل إلى إخلاص العبادة وترك انتظار ثناء الناس؟",
+     "rank": 1,
+     "ms": 491,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف تصل الفواتح من يقرؤها بأهل الطريق؟",
+     "rank": null,
+     "ms": 155,
+     "returned": [
+      "b37-p82",
+      "b13-p82",
+      "b28-p10",
+      "b41-p113",
+      "b39-p114"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "انقطعت عن ورد الاسم، فمن أين أستأنف؟",
+     "rank": 1,
+     "ms": 5476,
+     "returned": [
+      "b15-p26",
+      "b41-p109",
+      "b15-p7",
+      "b39-p94",
+      "b44-p50"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما الذي يتطلبه صدق التوبة إضافة إلى قول أستغفر الله؟",
+     "rank": null,
+     "ms": 238,
+     "returned": [
+      "b07-p273",
+      "b07-p120",
+      "b39-p97",
+      "b39-p53"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يتكلم الإخوة عند النزاع من غير أن يؤذي بعضهم بعضا؟",
+     "rank": null,
+     "ms": 259,
+     "returned": [
+      "b05-p17"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يجتمع عمل اليد مع ذكر القلب؟",
+     "rank": 1,
+     "ms": 505,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p37"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما فائدة الخلوة في طريق السلوك؟",
+     "rank": 1,
+     "ms": 190,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b10-p230",
+      "b39-p271",
+      "b32-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما علاقة الفاتحة بصلة السالك بشيخه؟",
+     "rank": 1,
+     "ms": 298,
+     "returned": [
+      "b37-p67",
+      "b06-p26",
+      "b06-p386",
+      "b07-p302",
+      "b26-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل تقوم المراقبة مقام الخلوة؟",
+     "rank": 1,
+     "ms": 247,
+     "returned": [
+      "b31-p90",
+      "b07-p144",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "حين أرجع لأورادي بعد انقطاع أأبدأ من جديد؟",
+     "rank": 1,
+     "ms": 12958,
+     "returned": [
+      "b15-p26",
+      "b32-p138",
+      "b39-p94",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يغنيني الورد عن طلب الرزق؟",
+     "rank": 1,
+     "ms": 186,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچی توبہ کی شرائط کیا ہیں؟",
+     "rank": 3,
+     "ms": 126,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچے مرید کی نشانیاں کیا ہیں؟",
+     "rank": 1,
+     "ms": 216,
+     "returned": [
+      "b07-p138",
+      "b42-p14",
+      "b16-p37",
+      "b01-p119",
+      "b43-p18"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "نبی کریم سے محبت کا کیا اجر ہے؟",
+     "rank": null,
+     "ms": 532,
+     "returned": [
+      "b39-p59",
+      "b39-p190",
+      "b15-p22",
+      "b27-p43",
+      "b40-p63"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "کاروبار کے دوران دل کا ذکر کیسے جاری رکھوں؟",
+     "rank": null,
+     "ms": 2241,
+     "returned": [],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اللہ کے خوف اور امید میں توازن کیسے قائم ہو؟",
+     "rank": null,
+     "ms": 1385,
+     "returned": [],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اخلاص کے ساتھ عبادت کیسے کی جائے؟",
+     "rank": null,
+     "ms": 1254,
+     "returned": [
+      "b30-p8",
+      "b07-p173",
+      "b10-p10",
+      "b13-p9",
+      "b26-p5"
+     ],
+     "mode": "hybrid"
+    },
+    {
+     "group": "urdu",
+     "query": "سلوک میں خلوت کی کیا اہمیت ہے؟",
+     "rank": 1,
+     "ms": 427,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اگر وظیفہ چھوٹ جائے تو دوبارہ کہاں سے شروع کروں؟",
+     "rank": null,
+     "ms": 143,
+     "returned": [
+      "b10-p210",
+      "b10-p151",
+      "b44-p32",
+      "b23-p147",
+      "b24-p201"
+     ],
+     "mode": "hybrid"
+    }
+   ]
+  },
+  "harness": {
+   "before": [
+    {
+     "group": "original",
+     "query": "ما العلامات التي تدل على صدق المريد في الطريق",
+     "rank": 1,
+     "ms": 3315,
+     "returned": [
+      "b07-p138",
+      "b07-p132",
+      "b45-p3",
+      "b42-p14",
+      "b44-p46"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم يُعرف المريد الصادق في سلوكه؟",
+     "rank": 1,
+     "ms": 400,
+     "returned": [
+      "b07-p138",
+      "b07-p150",
+      "b10-p17",
+      "b31-p20",
+      "b26-p151"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "original",
+     "query": "كيف يجمع السالك بين خشية الله والأمل في عفوه",
+     "rank": 1,
+     "ms": 255,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يوازن المريد بين خوفه من الله ورجائه في المغفرة؟",
+     "rank": 2,
+     "ms": 431,
+     "returned": [
+      "b09-p88",
+      "b37-p156",
+      "b07-p150",
+      "b16-p28",
+      "b16-p27"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ماذا ينال من يحب سيدنا محمد",
+     "rank": 2,
+     "ms": 578,
+     "returned": [
+      "b27-p43",
+      "b01-p62",
+      "b01-p143",
+      "b21-p220",
+      "b12-p174"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما ثمرة محبة النبي صلى الله عليه وسلم؟",
+     "rank": 3,
+     "ms": 491,
+     "returned": [
+      "b12-p174",
+      "b29-p80",
+      "b01-p62",
+      "b27-p43",
+      "b07-p250"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما شروط التوبة حتى لا تكون مجرد كلام باللسان",
+     "rank": 2,
+     "ms": 673,
+     "returned": [
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6",
+      "b01-p159"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ماذا يلزم التائب سوى الاستغفار بلسانه؟",
+     "rank": 3,
+     "ms": 312,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل البيع والشراء يمنعان العبد من ذكر الله بقلبه",
+     "rank": 1,
+     "ms": 534,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b29-p8"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يظل القلب ذاكراً لله أثناء التجارة؟",
+     "rank": 1,
+     "ms": 313,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا آذاني أخ في الطريقة فكيف أجيبه من غير خصومة",
+     "rank": 3,
+     "ms": 379,
+     "returned": [
+      "b07-p143",
+      "b44-p5",
+      "b44-p3",
+      "b24-p260",
+      "b20-p223"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم أرد على أخ أساء إلي حتى لا نتخاصم؟",
+     "rank": null,
+     "ms": 388,
+     "returned": [
+      "b07-p147",
+      "b07-p143",
+      "b31-p22",
+      "b40-p94",
+      "b44-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "لماذا لا يلزم البرهاني بدخول الخلوة",
+     "rank": 1,
+     "ms": 451,
+     "returned": [
+      "b31-p90",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230",
+      "b27-p104"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل الخلوة واجبة على كل مريد برهاني؟",
+     "rank": 1,
+     "ms": 359,
+     "returned": [
+      "b31-p90",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230",
+      "b15-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف أتخلص من حب الثناء وأخلص في عبادتي",
+     "rank": 1,
+     "ms": 366,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعبد الله بإخلاص من غير أن أنتظر مدح الناس؟",
+     "rank": 1,
+     "ms": 194,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما علاقة المواظبة على الفواتح بالاتصال بالمشايخ",
+     "rank": 1,
+     "ms": 486,
+     "returned": [
+      "b37-p67",
+      "b06-p26",
+      "b06-p386",
+      "b07-p304",
+      "b07-p302"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف تقوي قراءة الفواتح صلة المريد بمشايخه؟",
+     "rank": 1,
+     "ms": 246,
+     "returned": [
+      "b37-p67",
+      "b26-p87",
+      "b15-p24",
+      "b30-p92",
+      "b06-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا تركت وردي مدة فهل أعود للاسم الذي كنت فيه",
+     "rank": 1,
+     "ms": 362,
+     "returned": [
+      "b15-p26",
+      "b39-p229",
+      "b39-p94",
+      "b44-p24",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل أستأنف الاسم نفسه بعد انقطاعي عن الورد؟",
+     "rank": 1,
+     "ms": 373,
+     "returned": [
+      "b15-p26",
+      "b41-p109",
+      "b39-p94",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما الذي يميز التوبة النصوح عن مجرد الاستغفار",
+     "rank": 1,
+     "ms": 556,
+     "returned": [
+      "b39-p94",
+      "b13-p11",
+      "b44-p43",
+      "b39-p47",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعرف أن توبتي نصوح وليست استغفاراً باللسان؟",
+     "rank": 4,
+     "ms": 393,
+     "returned": [
+      "b25-p137",
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يحافظ المريد على أدب اللسان عند اختلافه مع إخوانه",
+     "rank": 3,
+     "ms": 335,
+     "returned": [
+      "b07-p143",
+      "b44-p55",
+      "b44-p3",
+      "b24-p260",
+      "b01-p153"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أدب الكلام عند الخلاف بين المريد وإخوانه؟",
+     "rank": 4,
+     "ms": 466,
+     "returned": [
+      "b07-p143",
+      "b44-p20",
+      "b44-p55",
+      "b19-p21",
+      "b05-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون ذكر القلب مع انشغال الجوارح بالعمل",
+     "rank": 1,
+     "ms": 593,
+     "returned": [
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p17",
+      "b41-p75"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يستطيع المرء أن يذكر الله بقلبه وهو يعمل؟",
+     "rank": 1,
+     "ms": 427,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p8",
+      "b29-p42"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما أهمية الخلوة للسالك",
+     "rank": 1,
+     "ms": 456,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "لماذا يلجأ السالك إلى الخلوة؟",
+     "rank": 1,
+     "ms": 308,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b28-p10",
+      "b40-p38",
+      "b31-p80"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون اتصال المريد بالمشايخ بالفواتح",
+     "rank": 1,
+     "ms": 317,
+     "returned": [
+      "b37-p67",
+      "b30-p92",
+      "b27-p1",
+      "b28-p44",
+      "b15-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أثر قراءة الفواتح في الصلة بالشيوخ؟",
+     "rank": 1,
+     "ms": 302,
+     "returned": [
+      "b37-p67",
+      "b15-p24",
+      "b07-p72",
+      "b10-p243",
+      "b06-p386"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يمكن أن تكون المراقبة بديلا عن الخلوة",
+     "rank": 1,
+     "ms": 198,
+     "returned": [
+      "b31-p90",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69",
+      "b31-p115"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل تغني المراقبة عن الاعتزال في الخلوة؟",
+     "rank": 1,
+     "ms": 186,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يبدأ المريد من الاستغفار كلما انقطع عن أوراده",
+     "rank": 1,
+     "ms": 291,
+     "returned": [
+      "b15-p26",
+      "b39-p94",
+      "b41-p21",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "إذا انقطعت أورادي فهل أرجع إلى أول الاستغفار؟",
+     "rank": 1,
+     "ms": 352,
+     "returned": [
+      "b15-p26",
+      "b15-p33",
+      "b39-p94",
+      "b44-p43",
+      "b44-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يكفي أن أقرأ الأوراد وأترك السعي للكسب",
+     "rank": 1,
+     "ms": 308,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يجوز ترك العمل بحجة المواظبة على الأوراد؟",
+     "rank": 2,
+     "ms": 347,
+     "returned": [
+      "b15-p26",
+      "b41-p131"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "بأي شيء يظهر صدق السالك في طريقه؟",
+     "rank": 2,
+     "ms": 276,
+     "returned": [
+      "b12-p86",
+      "b07-p138",
+      "b10-p98",
+      "b32-p72",
+      "b39-p81"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يجتمع الرجاء والخشية في قلب المؤمن؟",
+     "rank": 1,
+     "ms": 319,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما جزاء من أحب رسول الله؟",
+     "rank": null,
+     "ms": 154,
+     "returned": [
+      "b09-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصدق اسم التائب على من يستغفر بلسانه فقط؟",
+     "rank": 3,
+     "ms": 462,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصرف الاشتغال بالبيع عن الذكر بالقلب؟",
+     "rank": 1,
+     "ms": 456,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b29-p8"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "أخي أساء إلي فكيف أضبط لساني عند الرد عليه؟",
+     "rank": null,
+     "ms": 293,
+     "returned": [
+      "b12-p158",
+      "b12-p31",
+      "b13-p25",
+      "b07-p84",
+      "b07-p138"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يشترط اعتزال الناس في خلوة عند أهل الطريقة؟",
+     "rank": 1,
+     "ms": 250,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b40-p38",
+      "b31-p80",
+      "b40-p60"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما السبيل إلى إخلاص العبادة وترك انتظار ثناء الناس؟",
+     "rank": 1,
+     "ms": 433,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف تصل الفواتح من يقرؤها بأهل الطريق؟",
+     "rank": null,
+     "ms": 166,
+     "returned": [
+      "b37-p82",
+      "b41-p113",
+      "b39-p114",
+      "b28-p72",
+      "b41-p51"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "انقطعت عن ورد الاسم، فمن أين أستأنف؟",
+     "rank": null,
+     "ms": 248,
+     "returned": [
+      "b12-p94",
+      "b32-p9",
+      "b10-p121",
+      "b10-p17",
+      "b12-p89"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "ما الذي يتطلبه صدق التوبة إضافة إلى قول أستغفر الله؟",
+     "rank": null,
+     "ms": 233,
+     "returned": [
+      "b07-p273",
+      "b07-p120",
+      "b39-p97",
+      "b39-p53"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يتكلم الإخوة عند النزاع من غير أن يؤذي بعضهم بعضا؟",
+     "rank": null,
+     "ms": 256,
+     "returned": [
+      "b05-p17"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يجتمع عمل اليد مع ذكر القلب؟",
+     "rank": 1,
+     "ms": 441,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p37"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما فائدة الخلوة في طريق السلوك؟",
+     "rank": 1,
+     "ms": 353,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b10-p230",
+      "b39-p271",
+      "b32-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما علاقة الفاتحة بصلة السالك بشيخه؟",
+     "rank": 1,
+     "ms": 347,
+     "returned": [
+      "b37-p67",
+      "b06-p26",
+      "b06-p386",
+      "b07-p72",
+      "b10-p243"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل تقوم المراقبة مقام الخلوة؟",
+     "rank": 1,
+     "ms": 298,
+     "returned": [
+      "b31-p90",
+      "b07-p144",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "حين أرجع لأورادي بعد انقطاع أأبدأ من جديد؟",
+     "rank": null,
+     "ms": 288,
+     "returned": [
+      "b13-p60",
+      "b07-p84",
+      "b12-p86",
+      "b10-p121",
+      "b07-p127"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يغنيني الورد عن طلب الرزق؟",
+     "rank": 1,
+     "ms": 168,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچی توبہ کی شرائط کیا ہیں؟",
+     "rank": 3,
+     "ms": 174,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچے مرید کی نشانیاں کیا ہیں؟",
+     "rank": 1,
+     "ms": 378,
+     "returned": [
+      "b07-p138",
+      "b42-p14",
+      "b16-p37",
+      "b01-p119",
+      "b43-p18"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "نبی کریم سے محبت کا کیا اجر ہے؟",
+     "rank": null,
+     "ms": 441,
+     "returned": [
+      "b39-p59",
+      "b39-p190",
+      "b15-p22",
+      "b27-p43",
+      "b40-p63"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "کاروبار کے دوران دل کا ذکر کیسے جاری رکھوں؟",
+     "rank": null,
+     "ms": 222,
+     "returned": [
+      "b07-p132",
+      "b44-p35",
+      "b26-p44",
+      "b39-p180",
+      "b12-p78"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "urdu",
+     "query": "اللہ کے خوف اور امید میں توازن کیسے قائم ہو؟",
+     "rank": null,
+     "ms": 236,
+     "returned": [
+      "b07-p119",
+      "b07-p136",
+      "b12-p86",
+      "b13-p25",
+      "b12-p87"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "urdu",
+     "query": "اخلاص کے ساتھ عبادت کیسے کی جائے؟",
+     "rank": null,
+     "ms": 196,
+     "returned": [
+      "b07-p163",
+      "b07-p136",
+      "b13-p3",
+      "b12-p74",
+      "b10-p242"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "urdu",
+     "query": "سلوک میں خلوت کی کیا اہمیت ہے؟",
+     "rank": 1,
+     "ms": 414,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اگر وظیفہ چھوٹ جائے تو دوبارہ کہاں سے شروع کروں؟",
+     "rank": null,
+     "ms": 239,
+     "returned": [
+      "b06-p468",
+      "b06-p609"
+     ],
+     "mode": "semantic_auto"
+    }
+   ],
+   "after": [
+    {
+     "group": "original",
+     "query": "ما العلامات التي تدل على صدق المريد في الطريق",
+     "rank": 1,
+     "ms": 2486,
+     "returned": [
+      "b07-p138",
+      "b07-p132",
+      "b45-p3",
+      "b42-p14",
+      "b44-p46"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم يُعرف المريد الصادق في سلوكه؟",
+     "rank": 1,
+     "ms": 300,
+     "returned": [
+      "b07-p138",
+      "b07-p150",
+      "b01-p94",
+      "b01-p110",
+      "b43-p1"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "original",
+     "query": "كيف يجمع السالك بين خشية الله والأمل في عفوه",
+     "rank": 1,
+     "ms": 252,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يوازن المريد بين خوفه من الله ورجائه في المغفرة؟",
+     "rank": 2,
+     "ms": 459,
+     "returned": [
+      "b09-p88",
+      "b37-p156",
+      "b07-p150",
+      "b16-p28",
+      "b16-p27"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ماذا ينال من يحب سيدنا محمد",
+     "rank": 2,
+     "ms": 644,
+     "returned": [
+      "b27-p43",
+      "b01-p62",
+      "b01-p143",
+      "b21-p220",
+      "b12-p174"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما ثمرة محبة النبي صلى الله عليه وسلم؟",
+     "rank": 3,
+     "ms": 380,
+     "returned": [
+      "b12-p174",
+      "b29-p80",
+      "b01-p62",
+      "b27-p43",
+      "b07-p250"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما شروط التوبة حتى لا تكون مجرد كلام باللسان",
+     "rank": 2,
+     "ms": 442,
+     "returned": [
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6",
+      "b01-p159"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ماذا يلزم التائب سوى الاستغفار بلسانه؟",
+     "rank": 3,
+     "ms": 207,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل البيع والشراء يمنعان العبد من ذكر الله بقلبه",
+     "rank": 1,
+     "ms": 405,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف يظل القلب ذاكراً لله أثناء التجارة؟",
+     "rank": 1,
+     "ms": 244,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا آذاني أخ في الطريقة فكيف أجيبه من غير خصومة",
+     "rank": 3,
+     "ms": 303,
+     "returned": [
+      "b07-p143",
+      "b44-p5",
+      "b44-p3",
+      "b24-p260",
+      "b20-p223"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "بم أرد على أخ أساء إلي حتى لا نتخاصم؟",
+     "rank": null,
+     "ms": 364,
+     "returned": [
+      "b07-p147",
+      "b07-p143",
+      "b31-p22",
+      "b40-p94",
+      "b44-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "لماذا لا يلزم البرهاني بدخول الخلوة",
+     "rank": 1,
+     "ms": 286,
+     "returned": [
+      "b31-p90",
+      "b31-p122",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل الخلوة واجبة على كل مريد برهاني؟",
+     "rank": 1,
+     "ms": 227,
+     "returned": [
+      "b31-p90",
+      "b39-p197",
+      "b27-p36",
+      "b10-p230",
+      "b15-p39"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف أتخلص من حب الثناء وأخلص في عبادتي",
+     "rank": 1,
+     "ms": 271,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعبد الله بإخلاص من غير أن أنتظر مدح الناس؟",
+     "rank": 1,
+     "ms": 144,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما علاقة المواظبة على الفواتح بالاتصال بالمشايخ",
+     "rank": 1,
+     "ms": 523,
+     "returned": [
+      "b37-p67",
+      "b06-p18",
+      "b06-p26",
+      "b07-p304",
+      "b07-p302"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف تقوي قراءة الفواتح صلة المريد بمشايخه؟",
+     "rank": 1,
+     "ms": 228,
+     "returned": [
+      "b37-p67",
+      "b26-p87",
+      "b15-p24",
+      "b30-p92",
+      "b06-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "إذا تركت وردي مدة فهل أعود للاسم الذي كنت فيه",
+     "rank": 1,
+     "ms": 315,
+     "returned": [
+      "b15-p26",
+      "b39-p229",
+      "b39-p94",
+      "b44-p24",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل أستأنف الاسم نفسه بعد انقطاعي عن الورد؟",
+     "rank": 1,
+     "ms": 276,
+     "returned": [
+      "b15-p26",
+      "b41-p109",
+      "b39-p94",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما الذي يميز التوبة النصوح عن مجرد الاستغفار",
+     "rank": 1,
+     "ms": 483,
+     "returned": [
+      "b39-p94",
+      "b13-p11",
+      "b44-p43",
+      "b39-p47",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "كيف أعرف أن توبتي نصوح وليست استغفاراً باللسان؟",
+     "rank": 4,
+     "ms": 328,
+     "returned": [
+      "b25-p137",
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يحافظ المريد على أدب اللسان عند اختلافه مع إخوانه",
+     "rank": 3,
+     "ms": 301,
+     "returned": [
+      "b07-p143",
+      "b44-p55",
+      "b44-p3",
+      "b24-p260",
+      "b01-p153"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أدب الكلام عند الخلاف بين المريد وإخوانه؟",
+     "rank": 4,
+     "ms": 454,
+     "returned": [
+      "b07-p143",
+      "b44-p20",
+      "b44-p55",
+      "b19-p21",
+      "b05-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون ذكر القلب مع انشغال الجوارح بالعمل",
+     "rank": 1,
+     "ms": 552,
+     "returned": [
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p17",
+      "b41-p75"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يستطيع المرء أن يذكر الله بقلبه وهو يعمل؟",
+     "rank": 1,
+     "ms": 314,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p8",
+      "b29-p42"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "ما أهمية الخلوة للسالك",
+     "rank": 1,
+     "ms": 393,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "لماذا يلجأ السالك إلى الخلوة؟",
+     "rank": 1,
+     "ms": 263,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b28-p10",
+      "b40-p38",
+      "b31-p80"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "كيف يكون اتصال المريد بالمشايخ بالفواتح",
+     "rank": 1,
+     "ms": 262,
+     "returned": [
+      "b37-p67",
+      "b30-p92",
+      "b27-p1",
+      "b28-p44",
+      "b15-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "ما أثر قراءة الفواتح في الصلة بالشيوخ؟",
+     "rank": 1,
+     "ms": 319,
+     "returned": [
+      "b37-p67",
+      "b15-p24",
+      "b07-p302",
+      "b07-p72",
+      "b10-p243"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يمكن أن تكون المراقبة بديلا عن الخلوة",
+     "rank": 1,
+     "ms": 168,
+     "returned": [
+      "b31-p90",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69",
+      "b31-p115"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل تغني المراقبة عن الاعتزال في الخلوة؟",
+     "rank": 1,
+     "ms": 220,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135",
+      "b28-p69"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يبدأ المريد من الاستغفار كلما انقطع عن أوراده",
+     "rank": 1,
+     "ms": 241,
+     "returned": [
+      "b15-p26",
+      "b39-p94",
+      "b41-p21",
+      "b44-p50",
+      "b44-p43"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "إذا انقطعت أورادي فهل أرجع إلى أول الاستغفار؟",
+     "rank": 1,
+     "ms": 357,
+     "returned": [
+      "b15-p26",
+      "b15-p33",
+      "b39-p94",
+      "b44-p43",
+      "b44-p24"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "original",
+     "query": "هل يكفي أن أقرأ الأوراد وأترك السعي للكسب",
+     "rank": 1,
+     "ms": 359,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "paraphrase",
+     "query": "هل يجوز ترك العمل بحجة المواظبة على الأوراد؟",
+     "rank": 2,
+     "ms": 259,
+     "returned": [
+      "b15-p26",
+      "b41-p131"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "بأي شيء يظهر صدق السالك في طريقه؟",
+     "rank": 2,
+     "ms": 200,
+     "returned": [
+      "b16-p49",
+      "b07-p138",
+      "b16-p8",
+      "b01-p122",
+      "b01-p206"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يجتمع الرجاء والخشية في قلب المؤمن؟",
+     "rank": 1,
+     "ms": 198,
+     "returned": [
+      "b07-p150",
+      "b07-p38",
+      "b01-p159",
+      "b37-p156",
+      "b42-p142"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما جزاء من أحب رسول الله؟",
+     "rank": null,
+     "ms": 79,
+     "returned": [
+      "b09-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصدق اسم التائب على من يستغفر بلسانه فقط؟",
+     "rank": 3,
+     "ms": 318,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يصرف الاشتغال بالبيع عن الذكر بالقلب؟",
+     "rank": 1,
+     "ms": 272,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b42-p9",
+      "b42-p42",
+      "b09-p7"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "أخي أساء إلي فكيف أضبط لساني عند الرد عليه؟",
+     "rank": null,
+     "ms": 249,
+     "returned": [
+      "b07-p61",
+      "b21-p252",
+      "b01-p147",
+      "b01-p144"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يشترط اعتزال الناس في خلوة عند أهل الطريقة؟",
+     "rank": 1,
+     "ms": 225,
+     "returned": [
+      "b31-p90",
+      "b10-p230",
+      "b40-p38",
+      "b31-p80",
+      "b40-p60"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما السبيل إلى إخلاص العبادة وترك انتظار ثناء الناس؟",
+     "rank": 1,
+     "ms": 397,
+     "returned": [
+      "b07-p134",
+      "b29-p72",
+      "b03-p27",
+      "b02-p4"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف تصل الفواتح من يقرؤها بأهل الطريق؟",
+     "rank": null,
+     "ms": 146,
+     "returned": [
+      "b37-p82",
+      "b13-p82",
+      "b28-p10",
+      "b41-p113",
+      "b39-p114"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "انقطعت عن ورد الاسم، فمن أين أستأنف؟",
+     "rank": null,
+     "ms": 282,
+     "returned": [
+      "b01-p9",
+      "b12-p94",
+      "b10-p121",
+      "b41-p45",
+      "b01-p103"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "ما الذي يتطلبه صدق التوبة إضافة إلى قول أستغفر الله؟",
+     "rank": null,
+     "ms": 229,
+     "returned": [
+      "b07-p273",
+      "b07-p120",
+      "b39-p97",
+      "b39-p53"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "كيف يتكلم الإخوة عند النزاع من غير أن يؤذي بعضهم بعضا؟",
+     "rank": null,
+     "ms": 251,
+     "returned": [
+      "b05-p17"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يجتمع عمل اليد مع ذكر القلب؟",
+     "rank": 1,
+     "ms": 305,
+     "returned": [
+      "b27-p4",
+      "b28-p39",
+      "b28-p43",
+      "b29-p42",
+      "b41-p37"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما فائدة الخلوة في طريق السلوك؟",
+     "rank": 1,
+     "ms": 228,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b10-p230",
+      "b39-p271",
+      "b32-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "ما علاقة الفاتحة بصلة السالك بشيخه؟",
+     "rank": 1,
+     "ms": 252,
+     "returned": [
+      "b37-p67",
+      "b06-p26",
+      "b06-p386",
+      "b07-p302",
+      "b26-p70"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "هل تقوم المراقبة مقام الخلوة؟",
+     "rank": 1,
+     "ms": 180,
+     "returned": [
+      "b31-p90",
+      "b07-p144",
+      "b10-p230",
+      "b29-p87",
+      "b39-p135"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "fresh",
+     "query": "حين أرجع لأورادي بعد انقطاع أأبدأ من جديد؟",
+     "rank": null,
+     "ms": 284,
+     "returned": [
+      "b31-p20"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "fresh",
+     "query": "هل يغنيني الورد عن طلب الرزق؟",
+     "rank": 1,
+     "ms": 176,
+     "returned": [
+      "b41-p131",
+      "b15-p26"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچی توبہ کی شرائط کیا ہیں؟",
+     "rank": 3,
+     "ms": 139,
+     "returned": [
+      "b13-p11",
+      "b39-p47",
+      "b39-p94",
+      "b44-p43",
+      "b45-p6"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "سچے مرید کی نشانیاں کیا ہیں؟",
+     "rank": 1,
+     "ms": 291,
+     "returned": [
+      "b07-p138",
+      "b42-p14",
+      "b16-p37",
+      "b01-p119",
+      "b43-p18"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "نبی کریم سے محبت کا کیا اجر ہے؟",
+     "rank": null,
+     "ms": 434,
+     "returned": [
+      "b39-p59",
+      "b39-p190",
+      "b15-p22",
+      "b27-p43",
+      "b40-p63"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "کاروبار کے دوران دل کا ذکر کیسے جاری رکھوں؟",
+     "rank": null,
+     "ms": 205,
+     "returned": [
+      "b40-p107",
+      "b26-p44",
+      "b39-p180",
+      "b44-p26",
+      "b32-p19"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "urdu",
+     "query": "اللہ کے خوف اور امید میں توازن کیسے قائم ہو؟",
+     "rank": null,
+     "ms": 281,
+     "returned": [
+      "b01-p184"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "urdu",
+     "query": "اخلاص کے ساتھ عبادت کیسے کی جائے؟",
+     "rank": null,
+     "ms": 249,
+     "returned": [
+      "b21-p63",
+      "b07-p163",
+      "b44-p55",
+      "b01-p94",
+      "b02-p4"
+     ],
+     "mode": "semantic_auto"
+    },
+    {
+     "group": "urdu",
+     "query": "سلوک میں خلوت کی کیا اہمیت ہے؟",
+     "rank": 1,
+     "ms": 437,
+     "returned": [
+      "b31-p90",
+      "b28-p69",
+      "b12-p147",
+      "b10-p230",
+      "b27-p13"
+     ],
+     "mode": "reformulated"
+    },
+    {
+     "group": "urdu",
+     "query": "اگر وظیفہ چھوٹ جائے تو دوبارہ کہاں سے شروع کروں؟",
+     "rank": null,
+     "ms": 302,
+     "returned": [
+      "b06-p468",
+      "b06-p158"
+     ],
+     "mode": "semantic_auto"
+    }
+   ]
+  }
+ }
+}

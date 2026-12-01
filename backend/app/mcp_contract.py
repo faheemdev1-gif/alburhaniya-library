@@ -7,7 +7,7 @@ import json
 from typing import Any
 
 
-SERVER_VERSION = "2.10.20"
+SERVER_VERSION = "2.10.21"
 TOOL_CONTRACT_VERSION = "15.1"
 TOOL_CONTRACT_ID = "alburhaniya-tools-v15"
 
@@ -101,17 +101,22 @@ def contract_metadata(tools: Iterable[str] | None = None) -> dict[str, Any]:
     from app.services.traffic_metrics import traffic_summary
     return {
         "changes_since_previous":[
-            "Arabic question discovery recognizes additional inflections and relation frames",
-            "Spelling discovery runs before dense ranking when it supplies the response",
-            "Dense retrieval preserves multilingual query spelling and loads only selected chunk text",
-            "Semantic-only result sets report weak evidence and expanded lexemes require verification",
-            "Recognized Urdu question frames disclose their Arabic discovery wording"],
+            "Dīwān ornament **---***---** is no longer treated as a footnote rule; 328 hidden bayts are searchable and counted",
+            "Default auto mode lists every verified exact hit, then terms, then word-form hits, in match_mode=exact order, before any semantic neighbour",
+            "Semantic neighbours must mention corpus-attested query words; absent or nonsensical topics now return no results",
+            "semantic_auto supports check_completeness through its exact-phrase component",
+            "Hamza-free multi-word phrases (الا ان اولياء الله) find their hamza spellings",
+            "The 141 verbatim repeated b06 pages are cited but searched and counted once",
+            "Two-letter lexemes no longer expand to ك/ف false friends (سر vs كسره)",
+            "ما هي/ما هو questions use the same frame as ما ...; Urdu fallback searches only corpus words"],
         "known_issues":[
             "No independent held-out Direct@5 or 10/10 rating established",
             "Domain lexicon and automated support labels remain unreviewed and uncalibrated",
             "Documentary provenance and unresolved printed labels need original scans and review",
             "Production latency, client schema refresh and durable seven-day monitoring need deployment verification",
-            "No cross-encoder or contextual morphology model has been independently benchmarked"],
+            "No cross-encoder or contextual morphology model has been independently benchmarked",
+            "English-only queries cannot be anchor-checked and still return weak semantic neighbours",
+            "b08 seq 6 and 7 are identical (Salat Ibn Mashish); left searchable pending human review"],
         "reformulation_status_policy":{"ok":"All planned discovery stages completed; not an answer-quality judgement","degraded":"A stage was skipped or stopped; inspect partial results","not_needed":"Literal/terms/lexeme path, no question rewrite"},
         "coverage_register":[{"topic":"raising children","status":"weak_coverage","basis":"Supplied audit: two passing mentions, no substantive guidance","grading_policy":"exclude from direct-answer denominator; do not invent filler"}],
         "result_defaults_policy":"Search hits inherit result_defaults; explicit hit fields override defaults. Contract 12 clients must expand defaults.",
