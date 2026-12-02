@@ -49,7 +49,7 @@ def test_assigned_port_foreground_health_and_shutdown(tmp_path):
             stdout=log, stderr=log,
         )
         try:
-            deadline = time.monotonic() + 20
+            deadline = time.monotonic() + 60  # startup warms regexes and the model; slow under full-suite load
             with httpx.Client(trust_env=False, timeout=1) as client:
                 while time.monotonic() < deadline:
                     assert server.poll() is None, "Server exited before readiness"

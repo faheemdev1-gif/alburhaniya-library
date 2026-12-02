@@ -7,7 +7,7 @@ import json
 from typing import Any
 
 
-SERVER_VERSION = "2.10.23"
+SERVER_VERSION = "2.10.24"
 TOOL_CONTRACT_VERSION = "15.1"
 TOOL_CONTRACT_ID = "alburhaniya-tools-v15"
 
@@ -101,10 +101,9 @@ def contract_metadata(tools: Iterable[str] | None = None) -> dict[str, Any]:
     from app.services.traffic_metrics import traffic_summary
     return {
         "changes_since_previous":[
-            "Free-form Urdu questions get an Arabic rendering (attested loanwords, quoted Arabic in the books' spelling, common vocabulary) and use the Arabic question pipeline; hits are labelled urdu_to_arabic_discovery",
-            "Urdu questions are embedded twice (Urdu and Arabic rendering) and the neighbour lists are fused by reciprocal rank",
-            "Descriptive Arabic phrases (not questions) need about half of their attested words in a semantic neighbour, so strings of ordinary words abstain",
-            "Off-topic Urdu statements (one incidental loanword) abstain instead of falling back to an any-word lexical match"],
+            "Long proximity evidence spans show a window around each matched term instead of the whole span (a 6,000-character excerpt becomes about 350); evidence_span still records the full validated span",
+            "The Arabic rendering of an Urdu question is searched by vectors only; the question pipeline already ran its lexical routes, so Urdu questions no longer repeat that work",
+            "2.10.23 (unchanged): Urdu question rendering, dual-embedding fusion, descriptive-phrase anchor rule, off-topic Urdu abstention"],
         "known_issues":[
             "No independent held-out Direct@5 or 10/10 rating established",
             "Domain lexicon and automated support labels remain unreviewed and uncalibrated",

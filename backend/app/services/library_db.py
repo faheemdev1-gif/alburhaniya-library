@@ -1115,11 +1115,36 @@ def _evidence_excerpt(
 ) -> str:
     """Return a bounded excerpt centred on the actual retrieval evidence."""
     radius = max(0, min(radius, 300))
+    end = max(end, start + 1)
+    union = (re.compile("(?:" + "|".join(p.pattern for p in patterns) + ")", re.IGNORECASE)
+             if patterns else None)
+    # 2.10.24: a proximity span can cover thousands of characters when the
+    # query terms are scattered across a long page.  Show a window around the
+    # first occurrence of each term instead of the whole span; evidence_span
+    # still records the full validated span.
+    if patterns and end - start > max(600, 4 * radius + 200):
+        windows = []
+        for pattern in patterns:
+            found = pattern.search(text, start, end)
+            if found:
+                windows.append((max(start, found.start() - radius),
+                                min(end, found.end() + radius)))
+        if windows:
+            windows.sort()
+            merged = [list(windows[0])]
+            for left, right in windows[1:]:
+                if left <= merged[-1][1]:
+                    merged[-1][1] = max(merged[-1][1], right)
+                else:
+                    merged.append([left, right])
+            pieces = [_highlight(_esc(text[left:right], quote=False), union)[0]
+                      for left, right in merged]
+            return (("…" if merged[0][0] else "") + " … ".join(pieces)
+                    + ("…" if merged[-1][1] < len(text) else ""))
     left = max(0, start - radius)
-    right = min(len(text), max(end, start + 1) + radius)
+    right = min(len(text), end + radius)
     excerpt = _esc(text[left:right], quote=False)
-    if patterns:
-        union = re.compile("(?:" + "|".join(p.pattern for p in patterns) + ")", re.IGNORECASE)
+    if union is not None:
         excerpt, _ = _highlight(excerpt, union)
     return ("…" if left else "") + excerpt + ("…" if right < len(text) else "")
 

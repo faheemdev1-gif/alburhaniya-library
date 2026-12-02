@@ -528,7 +528,7 @@ def _supplement_question_rows(rows, raw_queries, *, limit, offset, semantic_firs
             # page both readings reach comes first.
             alternative = semantic.auto_search(
                 query=vector_alternative, queries=[vector_alternative], limit=limit + 1,
-                offset=0, search_mode="exact_phrase", **scope,
+                offset=0, search_mode="exact_phrase", _vector_only=True, **scope,
             )
             extra = _fuse_vector_lists([
                 [row for row in extra if row.get("match_type") == "semantic"],

@@ -400,19 +400,23 @@ def auto_search(**kwargs) -> list[dict]:
     limit = int(kwargs.get("limit", 10))
     offset = int(kwargs.get("offset", 0))
     audit = bool(kwargs.pop("_audit_exact", False))
+    # 2.10.24: a second reading of the same question (the Arabic rendering of
+    # an Urdu question) only needs its vector neighbours; the question
+    # pipeline has already run the lexical routes for it.
+    vector_only = bool(kwargs.pop("_vector_only", False))
     pool = min(max((offset + limit) * 6, 40), 200)
     base = dict(kwargs)
     base.update(limit=pool, offset=0, diversify_books=False)
     base.pop("min_score", None)
 
     groups = []
-    for match_type, mode in (("exact", "exact_phrase"), ("terms", "all_words")):
+    for match_type, mode in (() if vector_only else (("exact", "exact_phrase"), ("terms", "all_words"))):
         call = dict(base, search_mode=mode)
         if audit and match_type == "exact":
             # Record the exact component's candidates for retrieval_completeness.
             call["_audit_candidates"] = True
         groups.append((match_type, db.search(**call)))
-    if len(normalized_tokens(combined_query)) == 1:
+    if not vector_only and len(normalized_tokens(combined_query)) == 1:
         groups.append(("lexeme", db.search(**dict(base, search_mode="lexeme"))))
 
     semantic_rows = semantic_search(
@@ -428,7 +432,7 @@ def auto_search(**kwargs) -> list[dict]:
     lexical = [row for row in rows if row["_fusion_tier"] < 3]
     semantic_only, report = _anchored_semantic_rows(
         combined_query, [row for row in rows if row["_fusion_tier"] == 3],
-        phrase_attested=bool(groups[0][1]))
+        phrase_attested=bool(groups and groups[0][1]))
     LAST_SEMANTIC_FILTER.set(report)
 
     ranking = kwargs.get("ranking")

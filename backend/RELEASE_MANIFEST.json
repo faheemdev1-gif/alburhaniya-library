@@ -1,5 +1,5 @@
 {
-  "server_version": "2.10.23",
+  "server_version": "2.10.24",
   "tool_contract_version": "15.1",
   "required_tools": [
     "search_library",
@@ -8,18 +8,20 @@
     "get_book",
     "list_books"
   ],
-  "previous_release": "2.10.22",
+  "previous_release": "2.10.23",
   "requires_index_rebuild_from_2_10_21": false,
   "requires_index_rebuild_from_2_10_20": true,
   "requires_index_rebuild_from_2_10_22": false,
-  "changed_file_sha256_since_2_10_22": {
-    "RELEASE_NOTES_2.10.23.md": "118201cbe5f171ecb4a84344c174cc99fbca82819365ea78a4ad48415fc29a19",
-    "START_HERE.md": "72b16b68c17ca033247e65abe7c6a20c362930802b2317bc3750750ce9e850b9",
-    "app/core/query_terms.py": "d2985c99a9b22c8c079afb8a71a508ca154684a8c5261b5dad5b0c09cddf9f7a",
-    "app/mcp_contract.py": "22f2639932ef1a3f77cf51b99efe62320052079a79d081a580e2e2272693da0e",
-    "app/mcp_server.py": "8477c6fc07021b45fa195a51b78669a9fb41b36f3a623f2068f03af700eadbc4",
-    "app/services/urdu_questions.py": "18ca4dea7a65ffdab2c4caf89d25e9e0f3c0b8f50408a96f4f5505aa355b4224",
-    "tests/test_mcp_contract.py": "b4c425cfdc8ce9bd358c0a4596ed4988fd8f6a9734fb3306872042ea754dc1ef",
-    "tests/test_release_21023.py": "e4a2e3ee5d9e9b6ee2dd17c89fd45be155e217a71bf4cffdf342b9547a0b0a10"
+  "requires_index_rebuild_from_2_10_23": false,
+  "changed_file_sha256_since_2_10_23": {
+    "RELEASE_NOTES_2.10.24.md": "ccecc2633dba6fd3e0859d85878c604d03f2b733d70101324e205ac1714ed73f",
+    "START_HERE.md": "bb40b787616f32ab6eac09f8a8c0815f7cfb67c41ad0d3ec71eeb23f4af2f43c",
+    "app/mcp_contract.py": "4a31f978a8e4c2940bf672bc76d78c5e208c2a362792f7f5388452bdbd4fd813",
+    "app/mcp_server.py": "d86b3d83dc3151796268b2b0b0a4bf7d4beb5cd481112c8fc68a2692b35d5544",
+    "app/services/library_db.py": "31151211a51e018de2aa96ff245afc11085feed00e4ebb2a1bd853cb40e94f08",
+    "app/services/semantic_search.py": "faa482d45eed4d85a1af0fc5211a24e358915a38338f6b71633039f02eff66ac",
+    "tests/test_mcp_contract.py": "3cb8cd4e6e42c2b320a18bbbd4ebd752e5b51eaf2eab3ae964cabefd8cef97b9",
+    "tests/test_release_21024.py": "e803ae3a45c8c160a87d02e4f9a0740e392750b96e243e89e5cb71c5cc738b3b",
+    "tests/test_deployment_startup.py": "c51595fb27fd104ae77694192c84104b18c0415076e38ce84393ad2d77bc3de1"
   }
 }
