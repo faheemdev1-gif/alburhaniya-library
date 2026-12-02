@@ -7,7 +7,7 @@ import json
 from typing import Any
 
 
-SERVER_VERSION = "2.10.22"
+SERVER_VERSION = "2.10.23"
 TOOL_CONTRACT_VERSION = "15.1"
 TOOL_CONTRACT_ID = "alburhaniya-tools-v15"
 
@@ -101,11 +101,10 @@ def contract_metadata(tools: Iterable[str] | None = None) -> dict[str, Any]:
     from app.services.traffic_metrics import traffic_summary
     return {
         "changes_since_previous":[
-            "Arabic questions with an interrogative anywhere or a final question mark use the question pipeline",
-            "Question answers alternate with lexically anchored semantic neighbours; Urdu gaps are filled by the vectors",
-            "Hamza-seat spellings (مسؤول/مسئول, شؤون/شئون) are found by spelling discovery",
-            "Hybrid discovery validates the best BM25 candidates only; long questions no longer take 10-18 s",
-            "The semantic model is loaded and warmed at startup instead of on the first search"],
+            "Free-form Urdu questions get an Arabic rendering (attested loanwords, quoted Arabic in the books' spelling, common vocabulary) and use the Arabic question pipeline; hits are labelled urdu_to_arabic_discovery",
+            "Urdu questions are embedded twice (Urdu and Arabic rendering) and the neighbour lists are fused by reciprocal rank",
+            "Descriptive Arabic phrases (not questions) need about half of their attested words in a semantic neighbour, so strings of ordinary words abstain",
+            "Off-topic Urdu statements (one incidental loanword) abstain instead of falling back to an any-word lexical match"],
         "known_issues":[
             "No independent held-out Direct@5 or 10/10 rating established",
             "Domain lexicon and automated support labels remain unreviewed and uncalibrated",

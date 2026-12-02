@@ -477,7 +477,21 @@ def _explicit_count_details(
     }
 
 
-def _supplement_question_rows(rows, raw_queries, *, limit, offset, semantic_first=False, **scope):
+def _fuse_vector_lists(lists, k=10):
+    """Reciprocal-rank fusion of semantic lists, one row per page."""
+    scores, best = {}, {}
+    for rows in lists:
+        for rank, row in enumerate(rows, start=1):
+            key = (row["book_id"], row["seq"])
+            scores[key] = scores.get(key, 0.0) + 1.0 / (k + rank)
+            if key not in best or row.get("semantic_score", 0) > best[key].get("semantic_score", 0):
+                best[key] = row
+    order = sorted(scores, key=lambda key: -scores[key])
+    return [best[key] for key in order]
+
+
+def _supplement_question_rows(rows, raw_queries, *, limit, offset, semantic_first=False,
+                              vector_alternative=None, **scope):
     """Blend anchored semantic neighbours into question answers.
 
     The question pipeline finds passages that share the question's wording or
@@ -508,6 +522,18 @@ def _supplement_question_rows(rows, raw_queries, *, limit, offset, semantic_firs
             query=raw_queries[0], queries=raw_queries, limit=limit + 1, offset=0,
             search_mode="exact_phrase", **scope,
         )
+        if vector_alternative:
+            # An Urdu question is also embedded through its Arabic rendering:
+            # the books are Arabic, and the two neighbour lists are fused so a
+            # page both readings reach comes first.
+            alternative = semantic.auto_search(
+                query=vector_alternative, queries=[vector_alternative], limit=limit + 1,
+                offset=0, search_mode="exact_phrase", **scope,
+            )
+            extra = _fuse_vector_lists([
+                [row for row in extra if row.get("match_type") == "semantic"],
+                [row for row in alternative if row.get("match_type") == "semantic"],
+            ])[: limit + 1]
     except Exception:  # supplementing must never break a question answer
         import logging
         logging.getLogger(__name__).exception("semantic supplement failed")
@@ -733,14 +759,21 @@ def search_library(
 
     effective_match_mode = match_mode
     from app.services.question_intent import is_question, plan
-    from app.services.urdu_questions import discovery_question
+    from app.services.urdu_questions import arabic_rendering, discovery_question
     question_queries = raw_queries
+    rendered = False
     if match_mode == "auto" and len(raw_queries) == 1 and not keep_terms:
         gloss = discovery_question(raw_queries[0])
+        if not gloss:
+            # 2.10.23: free-form Urdu questions get an Arabic rendering of
+            # their attested loanwords, quoted Arabic and common vocabulary.
+            gloss = arabic_rendering(raw_queries[0])
+            rendered = bool(gloss)
         if gloss:
             question_queries = [gloss]
     translated = question_queries != raw_queries
-    question_mode = match_mode == "auto" and any(is_question(q) for q in question_queries)
+    question_mode = match_mode == "auto" and (
+        translated or any(is_question(q) for q in question_queries))
     if question_mode:
         effective_match_mode = "reformulated"
         from app.services.question_search import search_questions
@@ -759,6 +792,7 @@ def search_library(
         rows = _supplement_question_rows(
             rows, raw_queries, limit=limit, offset=offset, operator=operator,
             semantic_first=not translated and any(is_urdu(q) for q in raw_queries),
+            vector_alternative=question_queries[0] if rendered else None,
             ranking=ranking, book_ids=book_ids, source_code=source_code,
             page_from=page_from, page_to=page_to, context_chars=context_chars,
             diversify_books=diversify_books, max_per_book=max_per_book,
@@ -815,7 +849,13 @@ def search_library(
         # A semantic index is never allowed to turn a lexical fallback into a
         # silent zero. If fusion returns nothing, run the same deterministic
         # lexical cascade used when vectors are absent.
-        if not rows:
+        # 2.10.23: an Urdu statement the anchor gate judged off-topic (one
+        # incidental loanword among native words) must not be rescued by an
+        # any-word lexical fallback on that loanword.
+        from app.core.query_terms import is_urdu as _is_urdu, required_anchors as _required
+        off_topic_urdu = (semantic.semantic_available()
+                          and all(_is_urdu(q) and _required(q) == float("inf") for q in raw_queries))
+        if not rows and not off_topic_urdu:
             cascade = (("exact", "exact_phrase", db.search),
                        ("terms", "all_words", db.search),
                        ("hybrid", "all_words", db.hybrid_search))

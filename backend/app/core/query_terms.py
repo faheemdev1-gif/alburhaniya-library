@@ -220,7 +220,17 @@ def required_anchors(query: str) -> float:
     if is_urdu(query):
         # Urdu concepts may be named only by an Urdu word (دل، صفائی); the
         # gloss supplies the Arabic anchor the books would use.
-        return 1 if terms or _urdu_gloss_terms(query) else math.inf
+        glossed = bool(_urdu_gloss_terms(query))
+        if not terms and not glossed:
+            return math.inf
+        # 2.10.23: an Urdu statement (not a question) of four or more content
+        # words that shares at most a quarter of them with the books, through
+        # one incidental loanword (اخبار in a sentence about blue elephants),
+        # is not a topic the books discuss.
+        if (not glossed and content >= 4 and len(terms) / content <= 0.25
+                and not _urdu_question(query)):
+            return math.inf
+        return 1
     if not terms:
         return math.inf
     if content and len(terms) / content < 0.5:
@@ -229,10 +239,33 @@ def required_anchors(query: str) -> float:
     # القدم) cannot admit an unrelated passage.  A natural question of four or
     # more content words is a paraphrase: its answer rarely repeats more than
     # one of them (صدق, not السالك/يظهر/طريقه), so one word suffices and the
-    # better-anchored neighbours are ranked first.
+    # better-anchored neighbours are ranked first.  That holds for questions
+    # only (2.10.23).
     if len(terms) >= 4:
-        return 1
+        if _is_question(query):
+            return 1
+        # 2.10.23: a descriptive phrase is not a paraphrase.  Its neighbours
+        # must share about half of its attested words (at most three), so a
+        # string of ordinary words (قطط ذهبية ترقص على سطح القمر) cannot admit
+        # a passage that merely mentions the moon.
+        return min(3, math.ceil(len(terms) / 2))
     return min(len(terms), 2)
+
+
+_URDU_INTERROGATIVES = frozenset("کیا کیوں کیسے کیسی کیسا کب کہاں کون کتنا کتنی کتنے".split())
+
+
+def _urdu_question(query: str) -> bool:
+    text = (query or "").strip()
+    return text.endswith(("؟", "?")) or any(word in _URDU_INTERROGATIVES for word in text.split())
+
+
+def _is_question(query: str) -> bool:
+    try:
+        from app.services.question_intent import is_question
+        return bool(is_question(query))
+    except Exception:
+        return True  # never tighten the gate on a classifier failure
 
 
 def semantic_gate(query: str) -> tuple[tuple[str, ...], float, bool]:

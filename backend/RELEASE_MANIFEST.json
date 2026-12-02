@@ -1,5 +1,5 @@
 {
-  "server_version": "2.10.22",
+  "server_version": "2.10.23",
   "tool_contract_version": "15.1",
   "required_tools": [
     "search_library",
@@ -8,19 +8,18 @@
     "get_book",
     "list_books"
   ],
-  "previous_release": "2.10.21",
+  "previous_release": "2.10.22",
   "requires_index_rebuild_from_2_10_21": false,
   "requires_index_rebuild_from_2_10_20": true,
-  "changed_file_sha256_since_2_10_21": {
-    "RELEASE_NOTES_2.10.22.md": "1354d60b3cc5f059cd7adf094464a52021ddfa44dbd67bde9c323669e5cede02",
-    "START_HERE.md": "0b33d545e9d8c90de351321fb9ce9e8bcb63b145c702671801ff439c2880c4d6",
-    "app/main.py": "cb2e639494e8caea92fd03d26836caff5cafac0f84f10b764fd44419b50aa8e6",
-    "app/mcp_contract.py": "80019e742e738ee5cb81de4c0edf04dd52eb7c4daa0c30d09459f8cb8d228e3b",
-    "app/mcp_server.py": "9aae146a78415c93177d30de7083cdfd3aaeb481d1b8cfa557798b75e2110fa6",
-    "app/services/library_db.py": "9cbee97f93f1cc52c65ea23b7a6f435746a6e898d524da218fd54ef33cd5d1d8",
-    "app/services/question_intent.py": "5225dce91ebc84cfc137f7bf62397f0de409649768341c0f42a2b5bb50cbda1e",
-    "app/services/spelling_search.py": "43748bbff3fdbe8a766a13de10e7de3a8da678fd3fdc1eb0a791f92cf2f574bd",
-    "tests/test_mcp_contract.py": "47a12f092aff70e239222225844c7373c16a86069019d89693fbebda39a08510",
-    "tests/test_release_21022.py": "0bafa2d68a77d8d510d39c891d98641cd42e43d85fb51ca5545729cb6ec8fbf2"
+  "requires_index_rebuild_from_2_10_22": false,
+  "changed_file_sha256_since_2_10_22": {
+    "RELEASE_NOTES_2.10.23.md": "118201cbe5f171ecb4a84344c174cc99fbca82819365ea78a4ad48415fc29a19",
+    "START_HERE.md": "72b16b68c17ca033247e65abe7c6a20c362930802b2317bc3750750ce9e850b9",
+    "app/core/query_terms.py": "d2985c99a9b22c8c079afb8a71a508ca154684a8c5261b5dad5b0c09cddf9f7a",
+    "app/mcp_contract.py": "22f2639932ef1a3f77cf51b99efe62320052079a79d081a580e2e2272693da0e",
+    "app/mcp_server.py": "8477c6fc07021b45fa195a51b78669a9fb41b36f3a623f2068f03af700eadbc4",
+    "app/services/urdu_questions.py": "18ca4dea7a65ffdab2c4caf89d25e9e0f3c0b8f50408a96f4f5505aa355b4224",
+    "tests/test_mcp_contract.py": "b4c425cfdc8ce9bd358c0a4596ed4988fd8f6a9734fb3306872042ea754dc1ef",
+    "tests/test_release_21023.py": "e4a2e3ee5d9e9b6ee2dd17c89fd45be155e217a71bf4cffdf342b9547a0b0a10"
   }
 }
