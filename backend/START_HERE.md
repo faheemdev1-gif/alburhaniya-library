@@ -1,6 +1,6 @@
-# Al Burhaniya Connector 2.10.24 / contract 15.1
+# Al Burhaniya Connector 2.10.25 / contract 15.1
 
-Use [the 2.10.24 release notes](RELEASE_NOTES_2.10.24.md), [2.10.23 release notes](RELEASE_NOTES_2.10.23.md), [2.10.22 release notes](RELEASE_NOTES_2.10.22.md) and [2.10.21 release notes](RELEASE_NOTES_2.10.21.md) for what changed since 2.10.20 and how it was verified. Rebuild `library.db` when deploying. [The 2.10.19 release notes](RELEASE_NOTES_2.10.19.md) still describe the OVH deployment and semantic model.
+Use [the 2.10.25 release notes](RELEASE_NOTES_2.10.25.md), [2.10.24 release notes](RELEASE_NOTES_2.10.24.md), [2.10.23 release notes](RELEASE_NOTES_2.10.23.md), [2.10.22 release notes](RELEASE_NOTES_2.10.22.md) and [2.10.21 release notes](RELEASE_NOTES_2.10.21.md) for what changed since 2.10.20 and how it was verified. Rebuild `library.db` when deploying. [The 2.10.19 release notes](RELEASE_NOTES_2.10.19.md) still describe the OVH deployment and semantic model.
 
 ## Historical notes for 2.10.17 / contract 15
 

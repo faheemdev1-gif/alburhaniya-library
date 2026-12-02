@@ -7,7 +7,7 @@ import json
 from typing import Any
 
 
-SERVER_VERSION = "2.10.24"
+SERVER_VERSION = "2.10.25"
 TOOL_CONTRACT_VERSION = "15.1"
 TOOL_CONTRACT_ID = "alburhaniya-tools-v15"
 
@@ -101,9 +101,10 @@ def contract_metadata(tools: Iterable[str] | None = None) -> dict[str, Any]:
     from app.services.traffic_metrics import traffic_summary
     return {
         "changes_since_previous":[
-            "Long proximity evidence spans show a window around each matched term instead of the whole span (a 6,000-character excerpt becomes about 350); evidence_span still records the full validated span",
-            "The Arabic rendering of an Urdu question is searched by vectors only; the question pipeline already ran its lexical routes, so Urdu questions no longer repeat that work",
-            "2.10.23 (unchanged): Urdu question rendering, dual-embedding fusion, descriptive-phrase anchor rule, off-topic Urdu abstention"],
+            "An exact or terms search that finds nothing because of hamza or hamza-seat spelling now returns a verified retry in the books' own spelling (empty_stage spelling_variant)",
+            "Empty exact searches no longer run a live census of very common words (precomputed page frequency, labelled); the evaluator's 2.1 s miss now takes well under 0.5 s",
+            "The vector neighbours of a question are computed concurrently with the question pipeline",
+            "2.10.24 (unchanged): bounded proximity excerpts; vector-only second reading of Urdu questions"],
         "known_issues":[
             "No independent held-out Direct@5 or 10/10 rating established",
             "Domain lexicon and automated support labels remain unreviewed and uncalibrated",

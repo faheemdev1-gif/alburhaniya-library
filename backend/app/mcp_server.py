@@ -490,8 +490,54 @@ def _fuse_vector_lists(lists, k=10):
     return [best[key] for key in order]
 
 
+def _vector_neighbours(raw_queries, *, limit, vector_alternative=None, **scope):
+    """Semantic neighbours for a question (and its Arabic rendering, if any)."""
+    from app.services import semantic_search as semantic
+    extra = semantic.auto_search(
+        query=raw_queries[0], queries=raw_queries, limit=limit + 1, offset=0,
+        search_mode="exact_phrase", **scope,
+    )
+    report = semantic.LAST_SEMANTIC_FILTER.get()
+    if vector_alternative:
+        # An Urdu question is also embedded through its Arabic rendering:
+        # the books are Arabic, and the two neighbour lists are fused so a
+        # page both readings reach comes first.
+        alternative = semantic.auto_search(
+            query=vector_alternative, queries=[vector_alternative], limit=limit + 1,
+            offset=0, search_mode="exact_phrase", _vector_only=True, **scope,
+        )
+        extra = _fuse_vector_lists([
+            [row for row in extra if row.get("match_type") == "semantic"],
+            [row for row in alternative if row.get("match_type") == "semantic"],
+        ])[: limit + 1]
+    return extra, report
+
+
+_VECTOR_POOL = None
+
+
+def _start_vector_neighbours(raw_queries, *, limit, offset, vector_alternative=None, **scope):
+    """2.10.25: compute the neighbours while the question pipeline runs.
+
+    The embedding model and the vector product release the GIL, so running
+    them beside the (Python-bound) question pipeline hides most of their cost.
+    Returns a future, or None when no supplement can be used.
+    """
+    global _VECTOR_POOL
+    from app.services import semantic_search as semantic
+    if offset or not semantic.semantic_available():
+        return None
+    import contextvars
+    from concurrent.futures import ThreadPoolExecutor
+    if _VECTOR_POOL is None:
+        _VECTOR_POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="vectors")
+    context = contextvars.copy_context()
+    return _VECTOR_POOL.submit(context.run, _vector_neighbours, raw_queries, limit=limit,
+                               vector_alternative=vector_alternative, **scope)
+
+
 def _supplement_question_rows(rows, raw_queries, *, limit, offset, semantic_first=False,
-                              vector_alternative=None, **scope):
+                              vector_alternative=None, vector_future=None, **scope):
     """Blend anchored semantic neighbours into question answers.
 
     The question pipeline finds passages that share the question's wording or
@@ -518,22 +564,14 @@ def _supplement_question_rows(rows, raw_queries, *, limit, offset, semantic_firs
     if not semantic.semantic_available():
         return rows
     try:
-        extra = semantic.auto_search(
-            query=raw_queries[0], queries=raw_queries, limit=limit + 1, offset=0,
-            search_mode="exact_phrase", **scope,
-        )
-        if vector_alternative:
-            # An Urdu question is also embedded through its Arabic rendering:
-            # the books are Arabic, and the two neighbour lists are fused so a
-            # page both readings reach comes first.
-            alternative = semantic.auto_search(
-                query=vector_alternative, queries=[vector_alternative], limit=limit + 1,
-                offset=0, search_mode="exact_phrase", _vector_only=True, **scope,
-            )
-            extra = _fuse_vector_lists([
-                [row for row in extra if row.get("match_type") == "semantic"],
-                [row for row in alternative if row.get("match_type") == "semantic"],
-            ])[: limit + 1]
+        if vector_future is not None:
+            extra, report = vector_future.result(timeout=10)
+        else:
+            extra, report = _vector_neighbours(raw_queries, limit=limit,
+                                               vector_alternative=vector_alternative, **scope)
+        # The neighbours may have been computed in a worker thread; report the
+        # anchor gate of the user's own query in this request's context.
+        semantic.LAST_SEMANTIC_FILTER.set(report)
     except Exception:  # supplementing must never break a question answer
         import logging
         logging.getLogger(__name__).exception("semantic supplement failed")
@@ -777,6 +815,17 @@ def search_library(
     if question_mode:
         effective_match_mode = "reformulated"
         from app.services.question_search import search_questions
+        _scope = dict(operator=operator, ranking=ranking, book_ids=book_ids, source_code=source_code,
+                      page_from=page_from, page_to=page_to, context_chars=context_chars,
+                      diversify_books=diversify_books, max_per_book=max_per_book,
+                      qasida_number=qasida_number, min_tier=min_tier, whole_word=whole_word)
+        try:
+            vector_future = _start_vector_neighbours(
+                raw_queries, limit=limit, offset=offset,
+                vector_alternative=question_queries[0] if rendered else None,
+            vector_future=vector_future, **_scope)
+        except Exception:
+            vector_future = None
         rows = search_questions(query=query, queries=question_queries, operator=operator, keep_terms=keep_terms,
             ranking=ranking, book_ids=book_ids, source_code=source_code,
             page_from=page_from, page_to=page_to, limit=limit+1, offset=offset,
@@ -793,6 +842,7 @@ def search_library(
             rows, raw_queries, limit=limit, offset=offset, operator=operator,
             semantic_first=not translated and any(is_urdu(q) for q in raw_queries),
             vector_alternative=question_queries[0] if rendered else None,
+            vector_future=vector_future,
             ranking=ranking, book_ids=book_ids, source_code=source_code,
             page_from=page_from, page_to=page_to, context_chars=context_chars,
             diversify_books=diversify_books, max_per_book=max_per_book,

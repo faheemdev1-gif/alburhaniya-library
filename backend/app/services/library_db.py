@@ -2475,6 +2475,9 @@ def suggest_spelling(query: str, limit: int = 5) -> list[str]:
     return get_close_matches(normalized, _indexed_terms(), n=max(1, limit), cutoff=0.82)
 
 
+_DIAGNOSTIC_CENSUS_LIMIT = 400
+
+
 def zero_result_diagnostics(
     queries, *, attempted_modes, book_ids=None, source_code=None, page_from=None,
     page_to=None, qasida_number=None, min_tier=None, whole_word=True,
@@ -2488,6 +2491,13 @@ def zero_result_diagnostics(
     per_term=[]
     if 'reformulated' not in attempted_modes:
         for term in terms[:8]:
+            # 2.10.25: a live census of a very common word (الله: 5,000+ pages,
+            # 33,000 occurrences) made an empty exact search take about 2 s.
+            # Common words use the precomputed page frequency, labelled as such.
+            row=_connection().execute("SELECT documents FROM term_document_frequency WHERE term=?",(normalize_search_text(term,level='broad'),)).fetchone()
+            if row and row[0]>_DIAGNOSTIC_CENSUS_LIMIT:
+                per_term.append({'term':term,'matching_pages':row[0],'frequency_scope':'whole_corpus_precomputed_not_scoped_census'})
+                continue
             stats=search_stats([term],whole_word=whole_word,**scope)
             per_term.append(dict(term=term,matching_pages=stats['matching_pages'],occurrences=stats['matching_occurrences']))
     else:
@@ -2515,6 +2525,26 @@ def zero_result_diagnostics(
             stage='pagination';retry={'offset':0,'match_mode':'auto' if mode=='reformulated' else mode}
     if retry is None and min_score>0 and fn(**base,min_score=0):
         stage='score_filter';retry={'offset':0,'min_score':0,'match_mode':'auto' if mode=='reformulated' else mode}
+    if retry is None and mode in ('exact','terms'):
+        # 2.10.25: literal modes keep the typed spelling, so a phrase typed
+        # without hamza (الا ان اولياء الله) finds nothing.  Point to the
+        # books' own spelling, verified in the same scope.
+        import sys
+        from app.services.spelling_search import variants as spelling_variants
+        for query in queries:
+            for variant in spelling_variants(query, sys.modules[__name__])[:12]:
+                if variant == query:
+                    continue
+                expression=_fts_expression([variant],'OR','exact_phrase')
+                if not expression or _connection().execute(
+                        "SELECT 1 FROM pages_fts WHERE pages_fts MATCH ? LIMIT 1",[expression]).fetchone() is None:
+                    continue
+                if search(query=variant,search_mode='exact_phrase',limit=1,**scope):
+                    stage='spelling_variant'
+                    retry={'query':variant,'match_mode':'exact','offset':0,'min_score':0}
+                    break
+            if retry:
+                break
     if retry is None:
         from itertools import combinations
         from app.services.query_language import subject_phrase
@@ -2556,4 +2586,5 @@ def zero_result_diagnostics(
             'retry_source_tiers':retry_tiers,
             'retry_warning':'Only tier 4/5 evidence was found by this checked retry.' if retry_tiers and min(retry_tiers)>=4 else None,
             'retry_scope':'exploration_not_verified_answer',
-            'message':'No displayed evidence met the request; do not infer corpus absence. A verified_retry, when present, was checked in the same source scope.'}
+            'message':('The typed spelling does not occur; the books spell it as in verified_retry (hamza/seat variant). '
+                       if stage=='spelling_variant' else '')+'No displayed evidence met the request; do not infer corpus absence. A verified_retry, when present, was checked in the same source scope.'}
